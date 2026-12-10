@@ -1,32 +1,40 @@
 package vista;
 
+import java.awt.BorderLayout;
 import java.awt.EventQueue;
-
+import java.awt.Font;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import java.awt.Font;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSeparator;
+import javax.swing.JSplitPane;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import javax.swing.JComboBox;
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.JButton;
+import javax.swing.SwingConstants;
 
 public class VistaRegCliente {
 
-	private JFrame frameRegEmpleado;
-	private JTextField txtNombresMed;
-	private JTextField txtApellidosMed;
-	private JTextField txtEdadMed;
-	private JTextField txtDireccionMed;
+	private JFrame frame;
+	private JTextField txtNombres;
+	private JTextField txtApellidos;
+	private JTextField txtEdad;
+	private JTextField txtCelular;
+	private JTextField txtDireccion;
+	private JTextField txtIdUsuarioBuscar;
+	private JTextArea textArea;
+	private JButton btnAceptar;
+	private JButton btnBuscar;
+	private JButton btnModificar;
+	private JButton btnEliminar;
 
-	/**
-	 * Launch the application.
-	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
 					VistaRegCliente window = new VistaRegCliente();
-					window.frameRegEmpleado.setVisible(true);
+					window.frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -34,69 +42,127 @@ public class VistaRegCliente {
 		});
 	}
 
-	/**
-	 * Create the application.
-	 */
 	public VistaRegCliente() {
 		initialize();
 	}
 
-	/**
-	 * Initialize the contents of the frame.
-	 */
 	private void initialize() {
-		frameRegEmpleado = new JFrame();
-		frameRegEmpleado.setBounds(100, 100, 358, 349);
-		frameRegEmpleado.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frameRegEmpleado.getContentPane().setLayout(null);
+		frame = new JFrame();
+		frame.setTitle("Gestión de Clientes");
+		frame.setBounds(100, 100, 720, 470);
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.getContentPane().setLayout(null);
 		
-		JLabel lblNewLabel = new JLabel("Ingrese sus datos");
-		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 30));
-		lblNewLabel.setBounds(32, 11, 269, 52);
-		frameRegEmpleado.getContentPane().add(lblNewLabel);
+		JSplitPane splitPane = new JSplitPane();
+		splitPane.setBounds(0, 0, 704, 395);
+		splitPane.setResizeWeight(0.52);
+		frame.getContentPane().add(splitPane, BorderLayout.CENTER);
 		
-		JLabel lblNewLabel_1 = new JLabel("Nombre(s):");
-		lblNewLabel_1.setBounds(32, 74, 100, 14);
-		frameRegEmpleado.getContentPane().add(lblNewLabel_1);
+		JPanel panel = new JPanel();
+		splitPane.setLeftComponent(panel);
+		panel.setLayout(null);
 		
-		JLabel lblNewLabel_2 = new JLabel("Apellido(s):");
-		lblNewLabel_2.setBounds(32, 121, 100, 14);
-		frameRegEmpleado.getContentPane().add(lblNewLabel_2);
+		JLabel lblTitulo = new JLabel("Datos del Cliente");
+		lblTitulo.setFont(new Font("Tahoma", Font.PLAIN, 22));
+		lblTitulo.setBounds(15, 11, 250, 30);
+		panel.add(lblTitulo);
 		
-		JLabel lblNewLabel_3 = new JLabel("Edad:");
-		lblNewLabel_3.setBounds(32, 168, 46, 14);
-		frameRegEmpleado.getContentPane().add(lblNewLabel_3);
+		JLabel lblNombres = new JLabel("Nombre(s):");
+		lblNombres.setBounds(15, 52, 100, 14);
+		panel.add(lblNombres);
 		
-		JLabel lblNewLabel_5 = new JLabel("Dirección:");
-		lblNewLabel_5.setBounds(32, 202, 61, 14);
-		frameRegEmpleado.getContentPane().add(lblNewLabel_5);
+		txtNombres = new JTextField();
+		txtNombres.setBounds(15, 68, 285, 20);
+		panel.add(txtNombres);
+		txtNombres.setColumns(10);
 		
-		txtNombresMed = new JTextField();
-		txtNombresMed.setBounds(32, 90, 249, 20);
-		frameRegEmpleado.getContentPane().add(txtNombresMed);
-		txtNombresMed.setColumns(10);
+		JLabel lblApellidos = new JLabel("Apellido(s):");
+		lblApellidos.setBounds(15, 96, 100, 14);
+		panel.add(lblApellidos);
 		
-		txtApellidosMed = new JTextField();
-		txtApellidosMed.setColumns(10);
-		txtApellidosMed.setBounds(32, 137, 249, 20);
-		frameRegEmpleado.getContentPane().add(txtApellidosMed);
+		txtApellidos = new JTextField();
+		txtApellidos.setBounds(15, 112, 285, 20);
+		panel.add(txtApellidos);
+		txtApellidos.setColumns(10);
 		
-		txtEdadMed = new JTextField();
-		txtEdadMed.setBounds(32, 183, 62, 20);
-		frameRegEmpleado.getContentPane().add(txtEdadMed);
-		txtEdadMed.setColumns(10);
+		JLabel lblEdad = new JLabel("Edad:");
+		lblEdad.setBounds(15, 140, 46, 14);
+		panel.add(lblEdad);
 		
-		txtDireccionMed = new JTextField();
-		txtDireccionMed.setBounds(32, 227, 275, 20);
-		frameRegEmpleado.getContentPane().add(txtDireccionMed);
-		txtDireccionMed.setColumns(10);
+		txtEdad = new JTextField();
+		txtEdad.setBounds(15, 156, 65, 20);
+		panel.add(txtEdad);
+		txtEdad.setColumns(10);
 		
-		JButton btnGuardarDatos = new JButton("Aceptar");
-		btnGuardarDatos.setBounds(144, 276, 89, 23);
-		frameRegEmpleado.getContentPane().add(btnGuardarDatos);
+		JLabel lblCelular = new JLabel("Celular:");
+		lblCelular.setBounds(100, 140, 80, 14);
+		panel.add(lblCelular);
 		
-		JButton btnNewButton = new JButton("Cancelar");
-		btnNewButton.setBounds(243, 276, 89, 23);
-		frameRegEmpleado.getContentPane().add(btnNewButton);
+		txtCelular = new JTextField();
+		txtCelular.setBounds(100, 156, 200, 20);
+		panel.add(txtCelular);
+		txtCelular.setColumns(10);
+		
+		JLabel lblDireccion = new JLabel("Dirección:");
+		lblDireccion.setBounds(15, 184, 80, 14);
+		panel.add(lblDireccion);
+		
+		txtDireccion = new JTextField();
+		txtDireccion.setBounds(15, 200, 285, 20);
+		panel.add(txtDireccion);
+		txtDireccion.setColumns(10);
+		
+		btnAceptar = new JButton("Registrar");
+		btnAceptar.setBounds(211, 231, 89, 23);
+		panel.add(btnAceptar);
+		
+		JSeparator separator = new JSeparator();
+		separator.setBounds(15, 268, 320, 10);
+		panel.add(separator);
+		
+		JLabel lblBuscarId = new JLabel("Buscar cliente por ID (idUsuario):");
+		lblBuscarId.setBounds(15, 282, 200, 14);
+		panel.add(lblBuscarId);
+		
+		txtIdUsuarioBuscar = new JTextField();
+		txtIdUsuarioBuscar.setBounds(15, 302, 165, 20);
+		panel.add(txtIdUsuarioBuscar);
+		txtIdUsuarioBuscar.setColumns(10);
+		
+		btnBuscar = new JButton("Buscar");
+		btnBuscar.setBounds(195, 301, 105, 23);
+		panel.add(btnBuscar);
+		
+		btnModificar = new JButton("Modificar");
+		btnModificar.setBounds(15, 340, 130, 23);
+		panel.add(btnModificar);
+		
+		btnEliminar = new JButton("Eliminar");
+		btnEliminar.setBounds(170, 340, 130, 23);
+		panel.add(btnEliminar);
+		
+		JPanel panelDerecho = new JPanel();
+		splitPane.setRightComponent(panelDerecho);
+		panelDerecho.setLayout(null);
+		
+		JLabel lblResumen = new JLabel("Información del cliente");
+		lblResumen.setHorizontalAlignment(SwingConstants.CENTER);
+		lblResumen.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		lblResumen.setBounds(0, 0, 333, 50);
+		panelDerecho.add(lblResumen);
+		
+		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBounds(10, 50, 313, 332);
+		panelDerecho.add(scrollPane);
+		
+		textArea = new JTextArea();
+		textArea.setWrapStyleWord(true);
+		textArea.setLineWrap(true);
+		textArea.setEditable(false);
+		scrollPane.setViewportView(textArea);
+		
+		JButton btnVolver = new JButton("Volver");
+		btnVolver.setBounds(595, 403, 99, 23);
+		frame.getContentPane().add(btnVolver);
 	}
 }

@@ -1,21 +1,20 @@
 package vista;
 
+import java.awt.BorderLayout;
 import java.awt.EventQueue;
-
+import java.awt.Font;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import java.awt.Font;
-import javax.swing.JComboBox;
-import javax.swing.DefaultComboBoxModel;
-import java.time.Month;
-import javax.swing.JTextField;
-import javax.swing.JButton;
-import javax.swing.JSplitPane;
-import java.awt.BorderLayout;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.SwingConstants;
+import javax.swing.JSeparator;
+import javax.swing.JSplitPane;
 import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 
 public class VistaAgendarCita {
 
@@ -26,10 +25,14 @@ public class VistaAgendarCita {
 	private JTextField textField_3;
 	private JTextField textField_4;
 	private JTextField textField_5;
+	private JPanel panel;
+	private JComboBox comboBox;
+	private JButton btnNewButton_1;
+	private JButton btnNewButton_2;
+	private JButton btnModificar;
+	private JButton btnEliminar;
+	private JTextArea textArea;
 
-	/**
-	 * Launch the application.
-	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
@@ -43,16 +46,10 @@ public class VistaAgendarCita {
 		});
 	}
 
-	/**
-	 * Create the application.
-	 */
 	public VistaAgendarCita() {
 		initialize();
 	}
 
-	/**
-	 * Initialize the contents of the frame.
-	 */
 	private void initialize() {
 		frame = new JFrame();
 		frame.setBounds(100, 100, 750, 501);
@@ -64,7 +61,7 @@ public class VistaAgendarCita {
 		splitPane.setResizeWeight(0.5);
 		frame.getContentPane().add(splitPane, BorderLayout.CENTER);
 		
-		JPanel panel = new JPanel();
+		panel = new JPanel();
 		splitPane.setLeftComponent(panel);
 		panel.setLayout(null);
 		
@@ -108,8 +105,8 @@ public class VistaAgendarCita {
 		panel.add(textField_3);
 		textField_3.setColumns(10);
 		
-		JComboBox comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] {"Seleccione", "Consulta", "Cirujía", "Baño"}));
+		comboBox = new JComboBox();
+		comboBox.setModel(new DefaultComboBoxModel(new String[] {"Seleccione", "Consulta", "Cirugía", "Baño"}));
 		comboBox.setBounds(10, 198, 94, 22);
 		panel.add(comboBox);
 		
@@ -126,22 +123,34 @@ public class VistaAgendarCita {
 		panel.add(textField_4);
 		textField_4.setColumns(10);
 		
+		btnNewButton_1 = new JButton("Generar");
+		btnNewButton_1.setBounds(229, 244, 89, 23);
+		panel.add(btnNewButton_1);
+		
+		JSeparator separator = new JSeparator();
+		separator.setBounds(10, 295, 307, 14);
+		panel.add(separator);
+		
 		JLabel lblNewLabel_8 = new JLabel("Buscar cita por folio:");
-		lblNewLabel_8.setBounds(10, 299, 127, 14);
+		lblNewLabel_8.setBounds(10, 315, 127, 14);
 		panel.add(lblNewLabel_8);
 		
 		textField_5 = new JTextField();
-		textField_5.setBounds(10, 324, 152, 20);
+		textField_5.setBounds(10, 336, 152, 20);
 		panel.add(textField_5);
 		textField_5.setColumns(10);
 		
-		JButton btnNewButton_1 = new JButton("Generar");
-		btnNewButton_1.setBounds(248, 276, 89, 23);
-		panel.add(btnNewButton_1);
-		
-		JButton btnNewButton_2 = new JButton("Buscar");
-		btnNewButton_2.setBounds(174, 323, 89, 23);
+		btnNewButton_2 = new JButton("Buscar");
+		btnNewButton_2.setBounds(174, 335, 89, 23);
 		panel.add(btnNewButton_2);
+		
+		btnModificar = new JButton("Modificar");
+		btnModificar.setBounds(10, 375, 110, 23);
+		panel.add(btnModificar);
+		
+		btnEliminar = new JButton("Eliminar");
+		btnEliminar.setBounds(135, 375, 110, 23);
+		panel.add(btnEliminar);
 		
 		JPanel panel_1 = new JPanel();
 		splitPane.setRightComponent(panel_1);
@@ -151,7 +160,7 @@ public class VistaAgendarCita {
 		scrollPane.setBounds(0, 55, 354, 357);
 		panel_1.add(scrollPane);
 		
-		JTextArea textArea = new JTextArea();
+		textArea = new JTextArea();
 		textArea.setWrapStyleWord(true);
 		textArea.setLineWrap(true);
 		textArea.setEditable(false);

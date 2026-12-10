@@ -17,8 +17,11 @@ public class VistaEmpleado {
 
 	private JFrame frame;
 	private JTextField txtIDEmpleado;
-	private JButton btnNewButton;
-	private JButton btnNewButton_1;
+	private JButton btnGenCita;
+	private JButton btnClsSesion;
+	private JButton btnEmpEnTurno;
+	private JComboBox cbDiaLibre;
+	private JButton btnRegBuscarDueno;
 
 	/**
 	 * Launch the application.
@@ -56,15 +59,15 @@ public class VistaEmpleado {
 		lblNewLabel.setBounds(10, 197, 72, 14);
 		frame.getContentPane().add(lblNewLabel);
 		
-		btnNewButton = new JButton("Generar Cita");
-		btnNewButton.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		btnGenCita = new JButton("Generar Cita");
+		btnGenCita.setFont(new Font("Tahoma", Font.PLAIN, 20));
 
-		btnNewButton.setBounds(10, 25, 338, 33);
-		frame.getContentPane().add(btnNewButton);
+		btnGenCita.setBounds(10, 25, 338, 33);
+		frame.getContentPane().add(btnGenCita);
 		
-		btnNewButton_1 = new JButton("Cerrar sesión");
-		btnNewButton_1.setBounds(229, 193, 110, 23);
-		frame.getContentPane().add(btnNewButton_1);
+		btnClsSesion = new JButton("Cerrar sesión");
+		btnClsSesion.setBounds(229, 193, 110, 23);
+		frame.getContentPane().add(btnClsSesion);
 		
 		txtIDEmpleado = new JTextField();
 		txtIDEmpleado.setEditable(false);
@@ -72,24 +75,28 @@ public class VistaEmpleado {
 		frame.getContentPane().add(txtIDEmpleado);
 		txtIDEmpleado.setColumns(10);
 		
-		JComboBox comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] {"Día libre", "En turno", "En servicio"}));
-		comboBox.setBounds(54, 113, 103, 22);
-		frame.getContentPane().add(comboBox);
+		cbDiaLibre = new JComboBox();
+		cbDiaLibre.setModel(new DefaultComboBoxModel(new String[] {"Día libre", "En turno", "En servicio"}));
+		cbDiaLibre.setBounds(54, 113, 103, 22);
+		frame.getContentPane().add(cbDiaLibre);
 		
 		JLabel lblNewLabel_1 = new JLabel("Estado:");
 		lblNewLabel_1.setBounds(10, 117, 46, 14);
 		frame.getContentPane().add(lblNewLabel_1);
 		
-		JButton btnNewButton_2 = new JButton("Consultar empleados en turno");
-		btnNewButton_2.setHorizontalAlignment(SwingConstants.LEFT);
-		btnNewButton_2.setBounds(10, 146, 188, 23);
-		frame.getContentPane().add(btnNewButton_2);
+		btnEmpEnTurno = new JButton("Consultar empleados en turno");
+		btnEmpEnTurno.setHorizontalAlignment(SwingConstants.LEFT);
+		btnEmpEnTurno.setBounds(10, 146, 188, 23);
+		frame.getContentPane().add(btnEmpEnTurno);
 		
-		JButton btnNewButton_3 = new JButton("Registrar dueño nuievo");
-		btnNewButton_3.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnNewButton_3.setBounds(10, 69, 333, 38);
-		frame.getContentPane().add(btnNewButton_3);
+		btnRegBuscarDueno = new JButton("Registrar/ Buscar dueño");
+		btnRegBuscarDueno.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
+		btnRegBuscarDueno.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		btnRegBuscarDueno.setBounds(10, 69, 333, 38);
+		frame.getContentPane().add(btnRegBuscarDueno);
 	}
 
 }

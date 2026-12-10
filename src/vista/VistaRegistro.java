@@ -14,7 +14,7 @@ public class VistaRegistro {
 	private JFrame frame;
 	private JButton btnRegistrarMedico;
 	private JButton btnRegistrarEmpleado;
-	private JButton btnNewButton;
+	private JButton btnCancelar;
 
 	/**
 	 * Launch the application.
@@ -63,8 +63,8 @@ public class VistaRegistro {
 		lblNewLabel.setBounds(10, 23, 312, 48);
 		frame.getContentPane().add(lblNewLabel);
 		
-		btnNewButton = new JButton("Cancelar");
-		btnNewButton.setBounds(222, 233, 89, 23);
-		frame.getContentPane().add(btnNewButton);
+		btnCancelar = new JButton("Cancelar");
+		btnCancelar.setBounds(222, 233, 89, 23);
+		frame.getContentPane().add(btnCancelar);
 	}
 }

@@ -11,9 +11,9 @@ import javax.swing.JLabel;
 public class VistaMedico {
 
 	private JFrame frame;
-	private JButton btnNewButton;
-	private JButton btnNewButton_1;
-	private JButton btnNewButton_2;
+	private JButton btnSrchCita;
+	private JButton btnClsSesion;
+	private JButton btnConsExp;
 	private JButton btnNewPet;
 
 	/**
@@ -48,25 +48,25 @@ public class VistaMedico {
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.getContentPane().setLayout(null);
 		
-		btnNewButton = new JButton("Buscar citas");
-		btnNewButton.addActionListener(new ActionListener() {
+		btnSrchCita = new JButton("Buscar citas");
+		btnSrchCita.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnNewButton.setBounds(28, 73, 177, 23);
-		frame.getContentPane().add(btnNewButton);
+		btnSrchCita.setBounds(28, 73, 177, 23);
+		frame.getContentPane().add(btnSrchCita);
 		
-		btnNewButton_1 = new JButton("Cerrar sesión");
-		btnNewButton_1.addActionListener(new ActionListener() {
+		btnClsSesion = new JButton("Cerrar sesión");
+		btnClsSesion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnNewButton_1.setBounds(95, 233, 110, 17);
-		frame.getContentPane().add(btnNewButton_1);
+		btnClsSesion.setBounds(95, 233, 110, 17);
+		frame.getContentPane().add(btnClsSesion);
 		
-		btnNewButton_2 = new JButton("Consultar expediente");
-		btnNewButton_2.setBounds(28, 111, 177, 23);
-		frame.getContentPane().add(btnNewButton_2);
+		btnConsExp = new JButton("Consultar expediente");
+		btnConsExp.setBounds(28, 111, 177, 23);
+		frame.getContentPane().add(btnConsExp);
 		
 		JLabel lblNewLabel = new JLabel("Bienvenido de vuelta,");
 		lblNewLabel.setBounds(28, 25, 141, 23);
