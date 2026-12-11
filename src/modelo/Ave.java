@@ -5,11 +5,9 @@ public class Ave extends Mascota {
     private String estadoPlumaje;
 
     public Ave(String nombre, String raza, int edad, double peso, double temperatura, String observaciones,
-    boolean esterilzado, String sexo, int envergaduraCM, int estadoPlumaje) {
+    boolean esterilzado, String sexo) {
     	
         super(nombre, raza, edad, peso, temperatura, observaciones, esterilzado, sexo);
-        this.envergaduraCM = envergaduraCM;
-        setEstadoPlumaje(estadoPlumaje);
     }
 
 
@@ -33,4 +31,15 @@ public class Ave extends Mascota {
         return this.estadoPlumaje;
     }
     
+    @SuppressWarnings("unused")
+	private void setEnvergaduraCM(int centimetros) { 
+    	if(centimetros <= 0) {
+    		throw new IllegalArgumentException("Error. La envergadura debe ser mayor a 0");
+    	}
+    	this.envergaduraCM = centimetros;
+    }
+    
+    private int getEnvergaduraCM() {
+    	return this.envergaduraCM;
+    }
 }
