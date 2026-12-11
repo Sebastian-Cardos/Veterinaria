@@ -39,7 +39,8 @@ public class Ave extends Mascota {
     	this.envergaduraCM = centimetros;
     }
     
-    private int getEnvergaduraCM() {
+    @SuppressWarnings("unused")
+	private int getEnvergaduraCM() {
     	return this.envergaduraCM;
     }
 }
