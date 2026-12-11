@@ -28,6 +28,9 @@ public class Empleado extends Usuario{
 		}
 	}
 	
+	public String getContrasena(){
+		return contrasena;
+	}
 	
 	
 

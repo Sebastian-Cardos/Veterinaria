@@ -47,5 +47,28 @@ public abstract class Usuario {
 		this.celular = celular;
 	}
 	
+	public int getIdUsuario() {
+		return idUsuario;
+	}
+
+	public String getApellidos() {
+		return apellidos;
+	}
+
+	public static int getContadorUsuarios() {
+		return contadorUsuarios;
+	}
+
+	public String getDireccion() {
+		return direccion;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public String getNombreUsuario() {
+		return nombreUsuario;
+	}
 	
 }
