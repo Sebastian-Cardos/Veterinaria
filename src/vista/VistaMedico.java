@@ -8,9 +8,10 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
 
-public class VistaMedico {
 
-	private JFrame frame;
+public class VistaMedico extends JFrame{
+	
+	private static final long serialVersionUID = 1L;
 	private JButton btnSrchCita;
 	private JButton btnClsSesion;
 	private JButton btnConsExp;
@@ -24,7 +25,7 @@ public class VistaMedico {
 			public void run() {
 				try {
 					VistaMedico window = new VistaMedico();
-					window.frame.setVisible(true);
+					window.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -43,10 +44,9 @@ public class VistaMedico {
 	 * Initialize the contents of the frame.
 	 */
 	private void initialize() {
-		frame = new JFrame();
-		frame.setBounds(100, 100, 259, 297);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.getContentPane().setLayout(null);
+		setBounds(100, 100, 259, 297);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		getContentPane().setLayout(null);
 		
 		btnSrchCita = new JButton("Buscar citas");
 		btnSrchCita.addActionListener(new ActionListener() {
@@ -54,7 +54,7 @@ public class VistaMedico {
 			}
 		});
 		btnSrchCita.setBounds(28, 73, 177, 23);
-		frame.getContentPane().add(btnSrchCita);
+		getContentPane().add(btnSrchCita);
 		
 		btnClsSesion = new JButton("Cerrar sesión");
 		btnClsSesion.addActionListener(new ActionListener() {
@@ -62,23 +62,54 @@ public class VistaMedico {
 			}
 		});
 		btnClsSesion.setBounds(95, 233, 110, 17);
-		frame.getContentPane().add(btnClsSesion);
+		getContentPane().add(btnClsSesion);
 		
 		btnConsExp = new JButton("Consultar expediente");
 		btnConsExp.setBounds(28, 111, 177, 23);
-		frame.getContentPane().add(btnConsExp);
+		getContentPane().add(btnConsExp);
 		
 		JLabel lblNewLabel = new JLabel("Bienvenido de vuelta,");
 		lblNewLabel.setBounds(28, 25, 141, 23);
-		frame.getContentPane().add(lblNewLabel);
+		getContentPane().add(lblNewLabel);
 		
-		JLabel lblNewLabel_1 = new JLabel("Jhon Méndez"/*Ponemos el getter del médico*/);
+		JLabel lblNewLabel_1 = new JLabel("Jhon Méndez");
 		lblNewLabel_1.setBounds(28, 44, 141, 14);
-		frame.getContentPane().add(lblNewLabel_1);
+		getContentPane().add(lblNewLabel_1);
 		
 		btnNewPet = new JButton("Registrar un nuevo paciente");
 		btnNewPet.setBounds(28, 145, 177, 23);
-		frame.getContentPane().add(btnNewPet);
+		getContentPane().add(btnNewPet);
 	}
-
+	
+	public void addBtnSrchCitaListener (ActionListener listener) {
+		btnSrchCita.addActionListener(listener);
+	}
+	
+	public void addBtnClsSesionListener(ActionListener listener) {
+		btnClsSesion.addActionListener(listener);
+	}
+	
+	public void addBtnConsExpListener(ActionListener listener) {
+		btnConsExp.addActionListener(listener);
+	}
+	
+	public void addBtnNewPet(ActionListener listener) {
+		btnNewPet.addActionListener(listener);
+	}
+	
+	public JButton getBtnSrchCita() {
+		return btnSrchCita;
+	}
+	
+	public JButton getBtnClsSesion() {
+		return btnClsSesion;
+	}
+	
+	public JButton getBtnConsExpListener() {
+		return btnConsExp;
+	}
+	
+	public JButton getBtnNewPet() {
+		return btnNewPet;
+	}
 }

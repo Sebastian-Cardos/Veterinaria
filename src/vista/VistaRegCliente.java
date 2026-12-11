@@ -3,6 +3,8 @@ package vista;
 import java.awt.BorderLayout;
 import java.awt.EventQueue;
 import java.awt.Font;
+import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -14,17 +16,17 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
-public class VistaRegCliente {
+public class VistaRegCliente extends JFrame {
 
-	private JFrame frame;
+	private static final long serialVersionUID = 1L;
 	private JTextField txtNombres;
 	private JTextField txtApellidos;
 	private JTextField txtEdad;
 	private JTextField txtCelular;
 	private JTextField txtDireccion;
-	private JTextField txtIdUsuarioBuscar;
-	private JTextArea textArea;
-	private JButton btnAceptar;
+	private JTextField txtIdUsuario;
+	private JTextArea txtInfoCliente;
+	private JButton btnRegistrar;
 	private JButton btnBuscar;
 	private JButton btnModificar;
 	private JButton btnEliminar;
@@ -34,7 +36,7 @@ public class VistaRegCliente {
 			public void run() {
 				try {
 					VistaRegCliente window = new VistaRegCliente();
-					window.frame.setVisible(true);
+					window.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -47,16 +49,15 @@ public class VistaRegCliente {
 	}
 
 	private void initialize() {
-		frame = new JFrame();
-		frame.setTitle("Gestión de Clientes");
-		frame.setBounds(100, 100, 720, 470);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.getContentPane().setLayout(null);
+		setTitle("Gestión de Clientes");
+		setBounds(100, 100, 720, 470);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		getContentPane().setLayout(null);
 		
 		JSplitPane splitPane = new JSplitPane();
 		splitPane.setBounds(0, 0, 704, 395);
 		splitPane.setResizeWeight(0.52);
-		frame.getContentPane().add(splitPane, BorderLayout.CENTER);
+		getContentPane().add(splitPane, BorderLayout.CENTER);
 		
 		JPanel panel = new JPanel();
 		splitPane.setLeftComponent(panel);
@@ -112,9 +113,9 @@ public class VistaRegCliente {
 		panel.add(txtDireccion);
 		txtDireccion.setColumns(10);
 		
-		btnAceptar = new JButton("Registrar");
-		btnAceptar.setBounds(211, 231, 89, 23);
-		panel.add(btnAceptar);
+		btnRegistrar = new JButton("Registrar");
+		btnRegistrar.setBounds(211, 231, 89, 23);
+		panel.add(btnRegistrar);
 		
 		JSeparator separator = new JSeparator();
 		separator.setBounds(15, 268, 320, 10);
@@ -124,10 +125,10 @@ public class VistaRegCliente {
 		lblBuscarId.setBounds(15, 282, 200, 14);
 		panel.add(lblBuscarId);
 		
-		txtIdUsuarioBuscar = new JTextField();
-		txtIdUsuarioBuscar.setBounds(15, 302, 165, 20);
-		panel.add(txtIdUsuarioBuscar);
-		txtIdUsuarioBuscar.setColumns(10);
+		txtIdUsuario = new JTextField();
+		txtIdUsuario.setBounds(15, 302, 165, 20);
+		panel.add(txtIdUsuario);
+		txtIdUsuario.setColumns(10);
 		
 		btnBuscar = new JButton("Buscar");
 		btnBuscar.setBounds(195, 301, 105, 23);
@@ -155,14 +156,74 @@ public class VistaRegCliente {
 		scrollPane.setBounds(10, 50, 313, 332);
 		panelDerecho.add(scrollPane);
 		
-		textArea = new JTextArea();
-		textArea.setWrapStyleWord(true);
-		textArea.setLineWrap(true);
-		textArea.setEditable(false);
-		scrollPane.setViewportView(textArea);
+		txtInfoCliente = new JTextArea();
+		txtInfoCliente.setWrapStyleWord(true);
+		txtInfoCliente.setLineWrap(true);
+		txtInfoCliente.setEditable(false);
+		scrollPane.setViewportView(txtInfoCliente);
 		
 		JButton btnVolver = new JButton("Volver");
 		btnVolver.setBounds(595, 403, 99, 23);
-		frame.getContentPane().add(btnVolver);
+		getContentPane().add(btnVolver);
+	}
+	
+	public String getTxtNombres() {
+		return txtNombres.getText();
+	}
+	
+	public String getTxtApellidos() {
+		return txtApellidos.getText();
+	}
+	
+	public String getTxtCelular() {
+		return txtCelular.getText();
+	}
+	
+	public String getTxtDireccion() {
+		return txtDireccion.getText();
+	}
+	
+	public String getTxtIdUsuario() {
+		return txtIdUsuario.getText();
+	}
+	
+	public String getTxtEdad() {
+		return txtEdad.getText();
+	}
+	
+	public void setTxtInfoCliente(String info) {
+		txtInfoCliente.setText(info);
+	}
+	
+	public void addBtnRegistrarListener (ActionListener listener) {
+		btnRegistrar.addActionListener(listener);
+	}
+	
+	public void addBtnBuscarListener(ActionListener listener) {
+		btnBuscar.addActionListener(listener);
+	}
+	
+	public void addBtnModificarListener(ActionListener listener) {
+		btnModificar.addActionListener(listener);
+	}
+	
+	public void addBtnEliminarListener(ActionListener listener) {
+		btnEliminar.addActionListener(listener);
+	}
+	
+	public JButton getBtnRegistrar() {
+		return btnRegistrar;
+	}
+	
+	public JButton getBtnBuscar() {
+		return btnBuscar;
+	}
+	
+	public JButton getBtnModificar() {
+		return btnModificar;
+	}
+	
+	public JButton getBtnEliminar() {
+		return btnEliminar;
 	}
 }

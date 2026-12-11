@@ -9,9 +9,10 @@ import javax.swing.JList;
 import javax.swing.AbstractListModel;
 import javax.swing.JTextArea;
 
-public class VistaEmpleadosEnTurno {
+public class VistaEmpleadosEnTurno extends JFrame{
 
-	private JFrame frame;
+	private static final long serialVersionUID = 1L;
+	private JTextArea txtTurnos;
 
 	/**
 	 * Launch the application.
@@ -21,7 +22,7 @@ public class VistaEmpleadosEnTurno {
 			public void run() {
 				try {
 					VistaEmpleadosEnTurno window = new VistaEmpleadosEnTurno();
-					window.frame.setVisible(true);
+					window.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -40,22 +41,25 @@ public class VistaEmpleadosEnTurno {
 	 * Initialize the contents of the frame.
 	 */
 	private void initialize() {
-		frame = new JFrame();
-		frame.setBounds(100, 100, 303, 376);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	
+		setBounds(100, 100, 303, 376);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
 		JScrollPane scrollPane = new JScrollPane();
-		frame.getContentPane().add(scrollPane, BorderLayout.CENTER);
+		getContentPane().add(scrollPane, BorderLayout.CENTER);
 		
-		JTextArea txtrHola = new JTextArea();
-		txtrHola.setText("Andre - En turno" + "\n"
+		txtTurnos = new JTextArea();
+		txtTurnos.setText("Andre - En turno" + "\n"
 				+ "Kevin - Día libre" + "\n"
 				+ "Julián - En servicio" + "\n"
 				+ "Sebastián - En servicio");
-		txtrHola.setWrapStyleWord(true);
-		txtrHola.setLineWrap(true);
-		txtrHola.setEditable(false);
-		scrollPane.setViewportView(txtrHola);
+		txtTurnos.setWrapStyleWord(true);
+		txtTurnos.setLineWrap(true);
+		txtTurnos.setEditable(false);
+		scrollPane.setViewportView(txtTurnos);
 	}
-
+	
+	public void setTxtTurnos(String turnos) {
+		txtTurnos.setText(turnos);
+	}
 }

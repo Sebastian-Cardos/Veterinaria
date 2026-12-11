@@ -16,10 +16,10 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
-public class VistaRegistrarMascota {
+public class VistaRegistrarMascota extends JFrame{
 
-	private JFrame frame;
-	
+
+	private static final long serialVersionUID = 1L;
 	// --- Pestaña Perro ---
 	private JTextField txtBuscarIdPerro;
 	private JTextField txtNombrePerro;
@@ -66,13 +66,17 @@ public class VistaRegistrarMascota {
 	private JComboBox<String> cmbPlumajeAve;
 	private JTextArea txtObsAve;
 	private JTextArea txtExpedienteAve;
+	private JButton btnEliminarPerro;
+	private JButton btnModificarPerro;
+	private JButton btnBuscarPerro;
+	private JButton btnGenerarPerro;
 
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
 					VistaRegistrarMascota window = new VistaRegistrarMascota();
-					window.frame.setVisible(true);
+					window.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -85,21 +89,21 @@ public class VistaRegistrarMascota {
 	}
 
 	private void initialize() {
-		frame = new JFrame();
-		frame.setTitle("Registro de Pacientes");
-		frame.setBounds(100, 100, 820, 680);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.getContentPane().setLayout(null);
+		
+		setTitle("Registro de Pacientes");
+		setBounds(100, 100, 820, 680);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		getContentPane().setLayout(null);
 
 		JLabel lblTituloPrincipal = new JLabel("Registro de pacientes");
 		lblTituloPrincipal.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTituloPrincipal.setFont(new Font("Tahoma", Font.PLAIN, 28));
 		lblTituloPrincipal.setBounds(10, 10, 784, 40);
-		frame.getContentPane().add(lblTituloPrincipal);
+		getContentPane().add(lblTituloPrincipal);
 
 		JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
 		tabbedPane.setBounds(15, 55, 774, 545);
-		frame.getContentPane().add(tabbedPane);
+		getContentPane().add(tabbedPane);
 
 		// =====================================================================
 		// PESTAÑA 1: PERRO
@@ -121,15 +125,15 @@ public class VistaRegistrarMascota {
 		panelIzqPerro.add(txtBuscarIdPerro);
 		txtBuscarIdPerro.setColumns(10);
 
-		JButton btnBuscarPerro = new JButton("Buscar");
+		btnBuscarPerro = new JButton("Buscar");
 		btnBuscarPerro.setBounds(270, 10, 89, 23);
 		panelIzqPerro.add(btnBuscarPerro);
 
-		JButton btnModificarPerro = new JButton("Modificar");
+		btnModificarPerro = new JButton("Modificar");
 		btnModificarPerro.setBounds(105, 38, 120, 23);
 		panelIzqPerro.add(btnModificarPerro);
 
-		JButton btnEliminarPerro = new JButton("Eliminar");
+		btnEliminarPerro = new JButton("Eliminar");
 		btnEliminarPerro.setBounds(239, 38, 120, 23);
 		panelIzqPerro.add(btnEliminarPerro);
 
@@ -238,7 +242,7 @@ public class VistaRegistrarMascota {
 		txtObsPerro.setWrapStyleWord(true);
 		scrollObsPerro.setViewportView(txtObsPerro);
 
-		JButton btnGenerarPerro = new JButton("Generar Expediente");
+		btnGenerarPerro = new JButton("Generar Expediente");
 		btnGenerarPerro.setBounds(215, 470, 155, 25);
 		panelIzqPerro.add(btnGenerarPerro);
 
@@ -605,6 +609,6 @@ public class VistaRegistrarMascota {
 		// =====================================================================
 		JButton btnRegresar = new JButton("Regresar");
 		btnRegresar.setBounds(689, 610, 100, 23);
-		frame.getContentPane().add(btnRegresar);
+		getContentPane().add(btnRegresar);
 	}
 }

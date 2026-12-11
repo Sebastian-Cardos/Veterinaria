@@ -9,9 +9,9 @@ import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
 import java.awt.Font;
 
-public class VistaMain {
+public class VistaMain extends JFrame{
 
-	private JFrame frmInicio;
+	private static final long serialVersionUID = 1L;
 	private JButton btnInicioSesion;
 	private JButton btnRegistrarse;
 
@@ -23,7 +23,7 @@ public class VistaMain {
 			public void run() {
 				try {
 					VistaMain window = new VistaMain();
-					window.frmInicio.setVisible(true);
+					window.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -42,11 +42,11 @@ public class VistaMain {
 	 * Initialize the contents of the frame.
 	 */
 	private void initialize() {
-		frmInicio = new JFrame();
-		frmInicio.setTitle("Inicio");
-		frmInicio.setBounds(100, 100, 420, 368);
-		frmInicio.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frmInicio.getContentPane().setLayout(null);
+	
+		setTitle("Inicio");
+		setBounds(100, 100, 420, 368);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		getContentPane().setLayout(null);
 		
 		btnInicioSesion = new JButton("Iniciar Sesión");
 		btnInicioSesion.setFont(new Font("Tahoma", Font.PLAIN, 20));
@@ -55,7 +55,7 @@ public class VistaMain {
 			}
 		});
 		btnInicioSesion.setBounds(10, 80, 164, 176);
-		frmInicio.getContentPane().add(btnInicioSesion);
+		getContentPane().add(btnInicioSesion);
 		
 		btnRegistrarse = new JButton("Registrarse");
 		btnRegistrarse.setFont(new Font("Tahoma", Font.PLAIN, 20));
@@ -64,11 +64,27 @@ public class VistaMain {
 			}
 		});
 		btnRegistrarse.setBounds(224, 80, 164, 176);
-		frmInicio.getContentPane().add(btnRegistrarse);
+		getContentPane().add(btnRegistrarse);
 		
 		JLabel lblNewLabel = new JLabel("Bienvenido");
 		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 30));
 		lblNewLabel.setBounds(124, 36, 151, 32);
-		frmInicio.getContentPane().add(lblNewLabel);
+		getContentPane().add(lblNewLabel);
+	}
+	
+	public void addBtnInicioSesionListener(ActionListener listener) {
+		btnInicioSesion.addActionListener(listener);
+	}
+	
+	public void addBtnRegistrarse (ActionListener listener) {
+		btnRegistrarse.addActionListener(listener);
+	}
+	
+	public JButton getBtnInicioSesion() {
+		return btnInicioSesion;
+	}
+	
+	public JButton getRegistrarse() {
+		return btnRegistrarse;
 	}
 }

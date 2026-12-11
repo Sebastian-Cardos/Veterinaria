@@ -3,6 +3,8 @@ package vista;
 import java.awt.BorderLayout;
 import java.awt.EventQueue;
 import java.awt.Font;
+import java.awt.event.ActionListener;
+
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -16,29 +18,29 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
-public class VistaAgendarCita {
+public class VistaAgendarCita extends JFrame {
 
-	private JFrame frame;
-	private JTextField textField;
-	private JTextField textField_1;
-	private JTextField textField_2;
-	private JTextField textField_3;
-	private JTextField textField_4;
-	private JTextField textField_5;
+	private static final long serialVersionUID = 1L;
+	private JTextField txtDia;
+	private JTextField txtMes;
+	private JTextField txtAnio;
+	private JTextField txtIdPaciente;
+	private JTextField txtIdMedico;
+	private JTextField txtFolio;
 	private JPanel panel;
-	private JComboBox comboBox;
-	private JButton btnNewButton_1;
-	private JButton btnNewButton_2;
+	private JComboBox cmbBoxMotivo;
+	private JButton btnGenerar;
+	private JButton btnBuscar;
 	private JButton btnModificar;
 	private JButton btnEliminar;
-	private JTextArea textArea;
+	private JTextArea txtInfoCita;
 
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
 					VistaAgendarCita window = new VistaAgendarCita();
-					window.frame.setVisible(true);
+					window.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -51,15 +53,14 @@ public class VistaAgendarCita {
 	}
 
 	private void initialize() {
-		frame = new JFrame();
-		frame.setBounds(100, 100, 750, 501);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.getContentPane().setLayout(null);
+		setBounds(100, 100, 750, 501);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		getContentPane().setLayout(null);
 		
 		JSplitPane splitPane = new JSplitPane();
 		splitPane.setBounds(0, 0, 734, 425);
 		splitPane.setResizeWeight(0.5);
-		frame.getContentPane().add(splitPane, BorderLayout.CENTER);
+		getContentPane().add(splitPane, BorderLayout.CENTER);
 		
 		panel = new JPanel();
 		splitPane.setLeftComponent(panel);
@@ -73,42 +74,42 @@ public class VistaAgendarCita {
 		lblNewLabel_1.setBounds(10, 73, 46, 14);
 		panel.add(lblNewLabel_1);
 		
-		textField = new JTextField();
-		textField.setBounds(32, 70, 46, 20);
-		panel.add(textField);
-		textField.setColumns(10);
+		txtDia = new JTextField();
+		txtDia.setBounds(32, 70, 46, 20);
+		panel.add(txtDia);
+		txtDia.setColumns(10);
 		
 		JLabel lblNewLabel_2 = new JLabel("Mes:");
 		lblNewLabel_2.setBounds(88, 73, 32, 14);
 		panel.add(lblNewLabel_2);
 		
-		textField_1 = new JTextField();
-		textField_1.setBounds(115, 70, 58, 20);
-		panel.add(textField_1);
-		textField_1.setColumns(10);
+		txtMes = new JTextField();
+		txtMes.setBounds(115, 70, 58, 20);
+		panel.add(txtMes);
+		txtMes.setColumns(10);
 		
 		JLabel lblNewLabel_3 = new JLabel("Año:");
 		lblNewLabel_3.setBounds(181, 73, 32, 14);
 		panel.add(lblNewLabel_3);
 		
-		textField_2 = new JTextField();
-		textField_2.setBounds(207, 70, 86, 20);
-		panel.add(textField_2);
-		textField_2.setColumns(10);
+		txtAnio = new JTextField();
+		txtAnio.setBounds(207, 70, 86, 20);
+		panel.add(txtAnio);
+		txtAnio.setColumns(10);
 		
 		JLabel lblNewLabel_4 = new JLabel("ID del paciente:");
 		lblNewLabel_4.setBounds(10, 121, 110, 14);
 		panel.add(lblNewLabel_4);
 		
-		textField_3 = new JTextField();
-		textField_3.setBounds(10, 136, 141, 20);
-		panel.add(textField_3);
-		textField_3.setColumns(10);
+		txtIdPaciente = new JTextField();
+		txtIdPaciente.setBounds(10, 136, 141, 20);
+		panel.add(txtIdPaciente);
+		txtIdPaciente.setColumns(10);
 		
-		comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] {"Seleccione", "Consulta", "Cirugía", "Baño"}));
-		comboBox.setBounds(10, 198, 94, 22);
-		panel.add(comboBox);
+		cmbBoxMotivo = new JComboBox();
+		cmbBoxMotivo.setModel(new DefaultComboBoxModel(new String[] {"Seleccione", "Consulta", "Cirugía", "Baño"}));
+		cmbBoxMotivo.setBounds(10, 198, 94, 22);
+		panel.add(cmbBoxMotivo);
 		
 		JLabel lblNewLabel_5 = new JLabel("Motivo de la consulta:");
 		lblNewLabel_5.setBounds(10, 167, 141, 14);
@@ -118,14 +119,14 @@ public class VistaAgendarCita {
 		lblNewLabel_6.setBounds(10, 231, 141, 14);
 		panel.add(lblNewLabel_6);
 		
-		textField_4 = new JTextField();
-		textField_4.setBounds(10, 245, 163, 20);
-		panel.add(textField_4);
-		textField_4.setColumns(10);
+		txtIdMedico = new JTextField();
+		txtIdMedico.setBounds(10, 245, 163, 20);
+		panel.add(txtIdMedico);
+		txtIdMedico.setColumns(10);
 		
-		btnNewButton_1 = new JButton("Generar");
-		btnNewButton_1.setBounds(229, 244, 89, 23);
-		panel.add(btnNewButton_1);
+		btnGenerar = new JButton("Generar");
+		btnGenerar.setBounds(229, 244, 89, 23);
+		panel.add(btnGenerar);
 		
 		JSeparator separator = new JSeparator();
 		separator.setBounds(10, 295, 307, 14);
@@ -135,14 +136,14 @@ public class VistaAgendarCita {
 		lblNewLabel_8.setBounds(10, 315, 127, 14);
 		panel.add(lblNewLabel_8);
 		
-		textField_5 = new JTextField();
-		textField_5.setBounds(10, 336, 152, 20);
-		panel.add(textField_5);
-		textField_5.setColumns(10);
+		txtFolio = new JTextField();
+		txtFolio.setBounds(10, 336, 152, 20);
+		panel.add(txtFolio);
+		txtFolio.setColumns(10);
 		
-		btnNewButton_2 = new JButton("Buscar");
-		btnNewButton_2.setBounds(174, 335, 89, 23);
-		panel.add(btnNewButton_2);
+		btnBuscar = new JButton("Buscar");
+		btnBuscar.setBounds(174, 335, 89, 23);
+		panel.add(btnBuscar);
 		
 		btnModificar = new JButton("Modificar");
 		btnModificar.setBounds(10, 375, 110, 23);
@@ -160,11 +161,11 @@ public class VistaAgendarCita {
 		scrollPane.setBounds(0, 55, 354, 357);
 		panel_1.add(scrollPane);
 		
-		textArea = new JTextArea();
-		textArea.setWrapStyleWord(true);
-		textArea.setLineWrap(true);
-		textArea.setEditable(false);
-		scrollPane.setViewportView(textArea);
+		txtInfoCita = new JTextArea();
+		txtInfoCita.setWrapStyleWord(true);
+		txtInfoCita.setLineWrap(true);
+		txtInfoCita.setEditable(false);
+		scrollPane.setViewportView(txtInfoCita);
 		
 		JLabel lblNewLabel_7 = new JLabel("Datos de la cita");
 		lblNewLabel_7.setFont(new Font("Tahoma", Font.PLAIN, 20));
@@ -172,8 +173,68 @@ public class VistaAgendarCita {
 		lblNewLabel_7.setBounds(0, 0, 354, 55);
 		panel_1.add(lblNewLabel_7);
 		
-		JButton btnNewButton = new JButton("Regresar");
-		btnNewButton.setBounds(623, 436, 89, 23);
-		frame.getContentPane().add(btnNewButton);
+		JButton btnRegresar = new JButton("Regresar");
+		btnRegresar.setBounds(623, 436, 89, 23);
+		getContentPane().add(btnRegresar);
+	}
+	
+	public String getTxtdia() {
+		return txtDia.getText();
+	}
+	
+	public String getTxtMes() {
+		return txtMes.getText();
+	}
+	
+	public String getTxtAnio() {
+		return txtAnio.getText();
+	}
+	
+	public String getTxtIdPaciente() {
+		return txtIdPaciente.getText();
+	}
+	
+	public String getTxtIdMedico() {
+		return txtIdMedico.getText();	
+	}
+	
+	public String getTxtFolio() {
+		return txtFolio.getText();
+	}
+	
+	public void setTxtInfoCita(String infoCita) {
+		txtInfoCita.setText(infoCita);
+	}
+	
+	public void addBtnGenerarListener(ActionListener listener) {
+		btnGenerar.addActionListener(listener);
+	}
+	
+	public void addBtnModificarListener(ActionListener listener) {
+		btnModificar.addActionListener(listener);
+	}
+	
+	public void addBtnEliminarListener(ActionListener listener) {
+		btnEliminar.addActionListener(listener);
+	}
+	
+	public void addBtnBuscarListener(ActionListener listener) {
+		btnBuscar.addActionListener(listener);
+	}
+	
+	public JButton getBtnBuscar() {
+		return btnBuscar;
+	}
+	
+	public JButton getBtnGenerar() {
+		return btnGenerar;
+	}
+	
+	public JButton getBtnModificar() {
+		return btnModificar;
+	}
+	
+	public JButton getBtnEliminar() {
+		return btnEliminar;
 	}
 }

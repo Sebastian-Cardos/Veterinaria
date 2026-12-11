@@ -3,6 +3,8 @@ package vista;
 import java.awt.BorderLayout;
 import java.awt.EventQueue;
 import java.awt.Font;
+import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -14,9 +16,9 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
-public class VistaRegEmpleado {
+public class VistaRegEmpleado extends JFrame{
 
-	private JFrame frame;
+	private static final long serialVersionUID = 1L;
 	private JTextField txtNombresMed;
 	private JTextField txtApellidosMed;
 	private JTextField txtEdadMed;
@@ -24,8 +26,8 @@ public class VistaRegEmpleado {
 	private JTextField txtPasswordMed;
 	private JTextField txtHorarioMed;
 	private JTextField txtDireccionMed;
-	private JTextField txtIdUsuarioBuscar;
-	private JTextArea textArea;
+	private JTextField txtIdMed;
+	private JTextArea txtInfoMed;
 	private JButton btnModificar;
 	private JButton btnGuardarDatos;
 	private JButton btnBuscar;
@@ -37,7 +39,7 @@ public class VistaRegEmpleado {
 			public void run() {
 				try {
 					VistaRegEmpleado window = new VistaRegEmpleado();
-					window.frame.setVisible(true);
+					window.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -50,16 +52,16 @@ public class VistaRegEmpleado {
 	}
 
 	private void initialize() {
-		frame = new JFrame();
-		frame.setTitle("Gestión de Empleados");
-		frame.setBounds(100, 100, 740, 520);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.getContentPane().setLayout(null);
+		
+		setTitle("Gestión de Empleados");
+		setBounds(100, 100, 740, 520);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		getContentPane().setLayout(null);
 		
 		JSplitPane splitPane = new JSplitPane();
 		splitPane.setBounds(0, 0, 724, 445);
 		splitPane.setResizeWeight(0.52);
-		frame.getContentPane().add(splitPane, BorderLayout.CENTER);
+		getContentPane().add(splitPane, BorderLayout.CENTER);
 		
 		JPanel panel = new JPanel();
 		splitPane.setLeftComponent(panel);
@@ -145,10 +147,10 @@ public class VistaRegEmpleado {
 		lblBuscarId.setBounds(15, 320, 220, 14);
 		panel.add(lblBuscarId);
 		
-		txtIdUsuarioBuscar = new JTextField();
-		txtIdUsuarioBuscar.setBounds(15, 340, 175, 20);
-		panel.add(txtIdUsuarioBuscar);
-		txtIdUsuarioBuscar.setColumns(10);
+		txtIdMed = new JTextField();
+		txtIdMed.setBounds(15, 340, 175, 20);
+		panel.add(txtIdMed);
+		txtIdMed.setColumns(10);
 		
 		btnBuscar = new JButton("Buscar");
 		btnBuscar.setBounds(205, 339, 110, 23);
@@ -176,14 +178,90 @@ public class VistaRegEmpleado {
 		scrollPane.setBounds(10, 50, 323, 382);
 		panelDerecho.add(scrollPane);
 		
-		textArea = new JTextArea();
-		textArea.setWrapStyleWord(true);
-		textArea.setLineWrap(true);
-		textArea.setEditable(false);
-		scrollPane.setViewportView(textArea);
+		txtInfoMed = new JTextArea();
+		txtInfoMed.setWrapStyleWord(true);
+		txtInfoMed.setLineWrap(true);
+		txtInfoMed.setEditable(false);
+		scrollPane.setViewportView(txtInfoMed);
 		
 		btnCancelar = new JButton("Regresar");
 		btnCancelar.setBounds(615, 453, 99, 23);
-		frame.getContentPane().add(btnCancelar);
+		getContentPane().add(btnCancelar);
+	}
+	
+	public String getTxtNombresMed() {
+		return txtNombresMed.getText();
+	}
+	
+	public String getTxtapellidosMed() {
+		return txtApellidosMed.getText();
+	}
+	
+	public String getTxtEdadMed() {
+		return txtEdadMed.getText();
+	}
+	
+	public String getTxtCelularMed() {
+		return txtCelularMed.getText();
+	}
+	
+	public String getTxtPassWordMed() {
+		return txtPasswordMed.getText();
+	}
+	
+	public String getTxtHorarioMed() {
+		return txtHorarioMed.getText();
+	}
+	
+	public String getTxtDireccionMed() {
+		return txtDireccionMed.getText();
+	}
+	
+	public String getTxtIdMed() {
+		return txtIdMed.getText();
+	}
+	
+	public void setTxtInfoMed(String info) {
+		txtInfoMed.setText(info);
+	}
+	
+	public void addBtnModificarListener(ActionListener listener) {
+		btnModificar.addActionListener(listener);
+	}
+	
+	public void addBtnGuardarDatosListener(ActionListener listener) {
+		btnGuardarDatos.addActionListener(listener);
+	}
+	
+	public void addBtnbuscarListener(ActionListener listener) {
+		btnBuscar.addActionListener(listener);
+	}
+	
+	public void addBtnEliminarListener(ActionListener listener) {
+		btnEliminar.addActionListener(listener);
+	}
+	
+	public void addBtnCancelarListener(ActionListener listener) {
+		btnCancelar.addActionListener(listener);
+	}
+	
+	public JButton getBtnModificar() {
+		return btnModificar;
+	}
+	
+	public JButton getBtnGuardarDatos() {
+		return btnGuardarDatos;
+	}
+	
+	public JButton getBtnBuscar() {
+		return btnBuscar;
+	}
+	
+	public JButton getBtnEliminar() {
+		return btnEliminar;
+	}
+	
+	public JButton getBtnCancelar() {
+		return btnCancelar;
 	}
 }

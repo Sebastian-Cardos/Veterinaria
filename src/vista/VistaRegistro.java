@@ -7,11 +7,13 @@ import javax.swing.JComboBox;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import java.awt.Font;
+import java.awt.event.ActionListener;
+
 import javax.swing.SwingConstants;
 
-public class VistaRegistro {
+public class VistaRegistro extends JFrame{
 
-	private JFrame frame;
+	private static final long serialVersionUID = 1L;
 	private JButton btnRegistrarMedico;
 	private JButton btnRegistrarEmpleado;
 	private JButton btnCancelar;
@@ -24,7 +26,7 @@ public class VistaRegistro {
 			public void run() {
 				try {
 					VistaRegistro window = new VistaRegistro();
-					window.frame.setVisible(true);
+					window.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -43,28 +45,51 @@ public class VistaRegistro {
 	 * Initialize the contents of the frame.
 	 */
 	private void initialize() {
-		frame = new JFrame();
-		frame.setBounds(100, 100, 348, 306);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.getContentPane().setLayout(null);
+		setBounds(100, 100, 348, 306);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		getContentPane().setLayout(null);
 		
 		btnRegistrarMedico = new JButton("Médico");
 		btnRegistrarMedico.setBounds(20, 80, 135, 99);
-		frame.getContentPane().add(btnRegistrarMedico);
+		getContentPane().add(btnRegistrarMedico);
 		
 		btnRegistrarEmpleado = new JButton("Empleado");
 		btnRegistrarEmpleado.setBounds(176, 80, 135, 99);
-		frame.getContentPane().add(btnRegistrarEmpleado);
+		getContentPane().add(btnRegistrarEmpleado);
 		
 		JLabel lblNewLabel = new JLabel("Registrarse como...");
 		lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 30));
-		lblNewLabel.setLabelFor(frame);
+		lblNewLabel.setLabelFor(this);
 		lblNewLabel.setBounds(10, 23, 312, 48);
-		frame.getContentPane().add(lblNewLabel);
+		getContentPane().add(lblNewLabel);
 		
 		btnCancelar = new JButton("Cancelar");
 		btnCancelar.setBounds(222, 233, 89, 23);
-		frame.getContentPane().add(btnCancelar);
+		getContentPane().add(btnCancelar);
+	}
+	
+	public void addBtnRegistrarMedicoListener (ActionListener listener) {
+		btnRegistrarMedico.addActionListener(listener);
+	}
+	
+	public void addBtnRegistrarEmpleadoListener(ActionListener listener) {
+		btnRegistrarEmpleado.addActionListener(listener);
+	}
+	
+	public void addBtnCancelarListener(ActionListener listener) {
+		btnCancelar.addActionListener(listener);
+	}
+	
+	public JButton getBtnRegistrarMedico() {
+		return btnRegistrarMedico;
+	}
+	
+	public JButton getBtnRegistrarEmpleado() {
+		return btnRegistrarEmpleado;
+	}
+	
+	public JButton getBtnCancelar() {
+		return btnCancelar;
 	}
 }

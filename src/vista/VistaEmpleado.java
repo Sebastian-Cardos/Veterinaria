@@ -13,9 +13,9 @@ import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.SwingConstants;
 
-public class VistaEmpleado {
+public class VistaEmpleado extends JFrame{
 
-	private JFrame frame;
+	private static final long serialVersionUID = 1L;
 	private JTextField txtIDEmpleado;
 	private JButton btnGenCita;
 	private JButton btnClsSesion;
@@ -31,7 +31,7 @@ public class VistaEmpleado {
 			public void run() {
 				try {
 					VistaEmpleado window = new VistaEmpleado();
-					window.frame.setVisible(true);
+					window.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -50,44 +50,43 @@ public class VistaEmpleado {
 	 * Initialize the contents of the frame.
 	 */
 	private void initialize() {
-		frame = new JFrame();
-		frame.setBounds(100, 100, 369, 279);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.getContentPane().setLayout(null);
+		
+		setBounds(100, 100, 369, 279);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		getContentPane().setLayout(null);
 		
 		JLabel lblNewLabel = new JLabel("Empleado:" /* + falta poner el getter del nombre del empleado*/);
 		lblNewLabel.setBounds(10, 197, 72, 14);
-		frame.getContentPane().add(lblNewLabel);
+		getContentPane().add(lblNewLabel);
 		
 		btnGenCita = new JButton("Generar Cita");
 		btnGenCita.setFont(new Font("Tahoma", Font.PLAIN, 20));
 
 		btnGenCita.setBounds(10, 25, 338, 33);
-		frame.getContentPane().add(btnGenCita);
+		getContentPane().add(btnGenCita);
 		
 		btnClsSesion = new JButton("Cerrar sesión");
 		btnClsSesion.setBounds(229, 193, 110, 23);
-		frame.getContentPane().add(btnClsSesion);
+		getContentPane().add(btnClsSesion);
 		
 		txtIDEmpleado = new JTextField();
 		txtIDEmpleado.setEditable(false);
 		txtIDEmpleado.setBounds(74, 194, 135, 20);
-		frame.getContentPane().add(txtIDEmpleado);
+		getContentPane().add(txtIDEmpleado);
 		txtIDEmpleado.setColumns(10);
-		
 		cbDiaLibre = new JComboBox();
 		cbDiaLibre.setModel(new DefaultComboBoxModel(new String[] {"Día libre", "En turno", "En servicio"}));
 		cbDiaLibre.setBounds(54, 113, 103, 22);
-		frame.getContentPane().add(cbDiaLibre);
+		getContentPane().add(cbDiaLibre);
 		
 		JLabel lblNewLabel_1 = new JLabel("Estado:");
 		lblNewLabel_1.setBounds(10, 117, 46, 14);
-		frame.getContentPane().add(lblNewLabel_1);
+		getContentPane().add(lblNewLabel_1);
 		
 		btnEmpEnTurno = new JButton("Consultar empleados en turno");
 		btnEmpEnTurno.setHorizontalAlignment(SwingConstants.LEFT);
 		btnEmpEnTurno.setBounds(10, 146, 188, 23);
-		frame.getContentPane().add(btnEmpEnTurno);
+		getContentPane().add(btnEmpEnTurno);
 		
 		btnRegBuscarDueno = new JButton("Registrar/ Buscar dueño");
 		btnRegBuscarDueno.addActionListener(new ActionListener() {
@@ -96,7 +95,42 @@ public class VistaEmpleado {
 		});
 		btnRegBuscarDueno.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnRegBuscarDueno.setBounds(10, 69, 333, 38);
-		frame.getContentPane().add(btnRegBuscarDueno);
+		getContentPane().add(btnRegBuscarDueno);
 	}
-
+	
+	public void setTxtIDEmpleado(String id) {
+		txtIDEmpleado.setText(id);
+	}
+	
+	public void addBtnGenCitaListener (ActionListener listener) {
+		btnGenCita.addActionListener(listener);
+	}
+	
+	public void addBtnClsSesionListener (ActionListener listener) {
+		btnClsSesion.addActionListener(listener);
+	}
+	
+	public void addBtnEmpEnTurnoListener (ActionListener listener) {
+		btnEmpEnTurno.addActionListener(listener);
+	}
+	
+	public void addBtnRegBuscarDuenoListener (ActionListener listener) {
+		btnRegBuscarDueno.addActionListener(listener);
+	}
+	
+	public JButton getBtnGenCita() {
+		return btnGenCita;
+	}
+	
+	public JButton getBtnClsSesion() {
+		return btnClsSesion;
+	}
+	
+	public JButton getBtnEmpEnTurno() {
+		return btnEmpEnTurno;
+	}
+	
+	public JButton getBtnRegBuscarDueno() {
+		return btnRegBuscarDueno;
+	}
 }
