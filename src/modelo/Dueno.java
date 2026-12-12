@@ -43,4 +43,8 @@ public class Dueno extends Usuario{
 		return this.aves;
 	}
 
+	public int getCantPets() {
+		return cantPets;
+	}
+	
 }

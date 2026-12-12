@@ -21,4 +21,11 @@ public class Medico extends Empleado {
 		return this.citas;
 	}
 
+	public String getEspecialidad(){
+		return especialidad;
+	}
+
+	public boolean isCirujano(){
+		return cirujano;
+	}
 }

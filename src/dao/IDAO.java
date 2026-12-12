@@ -8,7 +8,7 @@ public interface IDAO<T> {
     T buscarPorId(int id);
     ArrayList<T> listarTodos();
     boolean actualizar(T entidad);
-    boolean eliminar (T entidad);
+    boolean eliminar (int id);
 
 
 }

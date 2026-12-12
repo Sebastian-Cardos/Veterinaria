@@ -71,4 +71,8 @@ public abstract class Usuario {
 		return nombreUsuario;
 	}
 	
+public static void setContadorUsuarios(int contadorUsuarios) {
+	Usuario.contadorUsuarios = contadorUsuarios;
+}
+
 }

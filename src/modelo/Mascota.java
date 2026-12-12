@@ -66,4 +66,11 @@ public class Mascota {
         return contadorMascotas;
     }
     
+    public static void setContadorMascotas(int contadorMascotas) {
+        Mascota.contadorMascotas = contadorMascotas;
+    }
+
+    public void setIdMascota(int idMascota) {
+        this.idMascota = idMascota;
+    }
 }

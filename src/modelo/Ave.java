@@ -31,16 +31,16 @@ public class Ave extends Mascota {
         return this.estadoPlumaje;
     }
     
-    @SuppressWarnings("unused")
-	private void setEnvergaduraCM(int centimetros) { 
+    //@SuppressWarnings("unused")
+	public void setEnvergaduraCM(int centimetros) { 
     	if(centimetros <= 0) {
     		throw new IllegalArgumentException("Error. La envergadura debe ser mayor a 0");
     	}
     	this.envergaduraCM = centimetros;
     }
     
-    @SuppressWarnings("unused")
-	private int getEnvergaduraCM() {
+    //@SuppressWarnings("unused")
+	public int getEnvergaduraCM() { //debe ser privado? lo cambie a public, me dicen
     	return this.envergaduraCM;
     }
 }

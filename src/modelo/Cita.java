@@ -79,4 +79,8 @@ public class Cita {
 	public void setTarifa(double tarifa) {
 		this.tarifa = tarifa;
 	}
+
+	public static void setContadorFolio(int contadorFolio) {
+		Cita.contadorFolio = contadorFolio;
+	}
 }

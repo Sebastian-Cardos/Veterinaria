@@ -31,6 +31,13 @@ public class Empleado extends Usuario{
 	public String getContrasena(){
 		return contrasena;
 	}
+
+	//setter para que el DAO lo pueda convertir en texto
+	public void setEstadoTexto(String estado) {
+    if (estado != null && (estado.equals("En turno") || estado.equals("En servicio") || estado.equals("Día libre"))) {
+        this.estado = estado;
+    }
+}
 	
 	
 

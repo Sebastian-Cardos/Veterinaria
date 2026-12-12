@@ -42,7 +42,7 @@ public class UsuarioDAO implements IDAO<Usuario> {
 
     @Override
     public Usuario buscarPorId(int id){
-        ArrayList<Usuario> lista = listarTodos()
+        ArrayList<Usuario> lista = listarTodos();
         for (int i = 0; i < lista.size(); i++) {
             Usuario u = lista.get(i);
             if (u.getIdUsuario() == id){
@@ -65,9 +65,9 @@ public class UsuarioDAO implements IDAO<Usuario> {
 
     public ArrayList<Usuario> listarTodos(){
         ArrayList<Usuario> lista = new ArrayList<>();
-        int maxId;
+        int maxId = 0;
 
-        try (BufferedReader br = new BufferedReader(new FileReader(RUTA_ARCHIVO))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(RutaDeArchivo))) {
             String linea;
             while ((linea = br.readLine()) != null) {
                 if (linea.trim().isEmpty()) continue;
@@ -79,12 +79,101 @@ public class UsuarioDAO implements IDAO<Usuario> {
                     }
                 }
             }
-            // Sincroniza el contador estático para no repetir IDs (RNF004)
+            // para que no se omitan ids
             Usuario.setContadorUsuarios(maxId + 1);
         } catch (IOException e) {
             System.err.println("Error al leer usuarios: " + e.getMessage());
         }
         return lista;
     }
-    // falta agregar algunas funciones.
+    
+    @Override
+    public boolean actualizar(Usuario usuarioActualizado){
+        ArrayList<Usuario> lista = listarTodos();
+        boolean existe = false;
+        int i;
+
+        for (i=0; i < lista.size(); i++){
+            if(lista.get(i).getIdUsuario() == usuarioActualizado.getIdUsuario()){
+                lista.set(i, usuarioActualizado);
+                existe = true;
+                break;
+            }
+        }
+        return existe && reescribirArchivo(lista);
+    }
+
+    @Override 
+    public boolean eliminar (int id) {
+        ArrayList<Usuario> lista = listarTodos();
+        boolean eliminado = lista.removeIf(u -> u.getIdUsuario() == id);
+        return eliminado && reescribirArchivo(lista);
+    }
+
+    private boolean reescribirArchivo(ArrayList<Usuario> lista){
+        try(BufferedWriter bw = new BufferedWriter(new FileWriter(RutaDeArchivo, false))){
+            for (Usuario u : lista){
+                bw.write(formatearLinea(u));
+                bw.newLine();
+            }
+            return true;
+        }catch(IOException e){
+            System.err.println("Error al sobrescribir usuarios:" + e.getMessage());
+            return false;
+        }
+    }
+
+    private String limpiar(String letras){
+        return letras == null ? "" : letras.replace("|","/" ).replace("\n", " ");
+    }
+
+    private String formatearLinea(Usuario u){
+        String base = u.getIdUsuario() + "|" + limpiar(u.getNombre()) + "|" + limpiar(u.getApellidos()) + "|" + 
+        limpiar(u.getNombreUsuario()) + "|" + u.getEdad() + "|" + limpiar(u.getCelular()) + "|" + limpiar(u.getDireccion());
+        //Esta parte de acá agarra los atibutos de la clase padre, los que tiene en común
+
+        if (u instanceof Medico){
+            Medico m = (Medico) u;
+            return "Medico|" + base + limpiar(m.getContrasena()) + "|" + limpiar(m.getEstado()) 
+            + "|" + limpiar(m.getEspecialidad()) + "|" + m.isCirujano();
+        } else if (u instanceof Empleado) {
+            Empleado e = (Empleado) u;
+            return "Empleado|" + base + "|" + limpiar(e.getContrasena()) + "|" + limpiar(e.getEstado());
+        }else if (u instanceof Dueno){
+            Dueno d = (Dueno) u;
+            return "Dueno" + base + "|" + d.getCantPets();
+        }
+        return "";
+    }
+    //revisar luego esta función
+    private Usuario parsearLinea(String linea) {
+        String[] p = linea.split("\\|");
+        String tipo = p[0];
+        int id = Integer.parseInt(p[1]);
+        String nombre = p[2];
+        String apellidos = p[3];
+        String nombreUsuario = p[4];
+        int edad = Integer.parseInt(p[5]);
+        String celular = p[6];
+        String direccion = p[7];
+
+        switch (tipo) {
+            case "MEDICO":
+                Medico m = new Medico(nombre, apellidos, nombreUsuario, edad, celular, direccion,
+                        id, p[8], p[10], Boolean.parseBoolean(p[11]), new ArrayList<>());
+                m.setEstadoTexto(p[9]); // Setter auxiliar para restaurar "En turno", "En servicio", etc.
+                return m;
+            case "EMPLEADO":
+                Empleado e = new Empleado(nombre, apellidos, nombreUsuario, edad, celular, direccion, id, p[8]);
+                e.setEstadoTexto(p[9]);
+                return e;
+            case "DUENO":
+                int cantPets = Integer.parseInt(p[8]);
+                return new Dueno(nombre, apellidos, nombreUsuario, edad, celular, direccion,
+                        id, cantPets, new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+            default:
+                return null;
+        }
+    }
+
 }
