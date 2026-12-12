@@ -76,7 +76,7 @@ public class VistaMain extends JFrame{
 		btnInicioSesion.addActionListener(listener);
 	}
 	
-	public void addBtnRegistrarse (ActionListener listener) {
+	public void addBtnRegistrarseListener (ActionListener listener) {
 		btnRegistrarse.addActionListener(listener);
 	}
 	
@@ -84,7 +84,7 @@ public class VistaMain extends JFrame{
 		return btnInicioSesion;
 	}
 	
-	public JButton getRegistrarse() {
+	public JButton getBtnRegistrarse() {
 		return btnRegistrarse;
 	}
 }

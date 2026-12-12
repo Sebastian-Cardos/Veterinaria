@@ -16,6 +16,8 @@ public class VistaMedico extends JFrame{
 	private JButton btnClsSesion;
 	private JButton btnConsExp;
 	private JButton btnNewPet;
+	private JLabel lblBienvenida;
+	private JLabel lblNombreMed;
 
 	/**
 	 * Launch the application.
@@ -45,22 +47,14 @@ public class VistaMedico extends JFrame{
 	 */
 	private void initialize() {
 		setBounds(100, 100, 259, 297);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		getContentPane().setLayout(null);
 		
 		btnSrchCita = new JButton("Buscar citas");
-		btnSrchCita.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
 		btnSrchCita.setBounds(28, 73, 177, 23);
 		getContentPane().add(btnSrchCita);
 		
 		btnClsSesion = new JButton("Cerrar sesión");
-		btnClsSesion.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
 		btnClsSesion.setBounds(95, 233, 110, 17);
 		getContentPane().add(btnClsSesion);
 		
@@ -68,13 +62,13 @@ public class VistaMedico extends JFrame{
 		btnConsExp.setBounds(28, 111, 177, 23);
 		getContentPane().add(btnConsExp);
 		
-		JLabel lblNewLabel = new JLabel("Bienvenido de vuelta,");
-		lblNewLabel.setBounds(28, 25, 141, 23);
-		getContentPane().add(lblNewLabel);
+		lblBienvenida = new JLabel("Bienvenido de vuelta,");
+		lblBienvenida.setBounds(28, 25, 141, 23);
+		getContentPane().add(lblBienvenida);
 		
-		JLabel lblNewLabel_1 = new JLabel("Jhon Méndez");
-		lblNewLabel_1.setBounds(28, 44, 141, 14);
-		getContentPane().add(lblNewLabel_1);
+		lblNombreMed = new JLabel("Jhon Méndez");
+		lblNombreMed.setBounds(28, 44, 141, 14);
+		getContentPane().add(lblNombreMed);
 		
 		btnNewPet = new JButton("Registrar un nuevo paciente");
 		btnNewPet.setBounds(28, 145, 177, 23);
@@ -105,11 +99,15 @@ public class VistaMedico extends JFrame{
 		return btnClsSesion;
 	}
 	
-	public JButton getBtnConsExpListener() {
+	public JButton getBtnConsExp() {
 		return btnConsExp;
 	}
 	
 	public JButton getBtnNewPet() {
 		return btnNewPet;
+	}
+	
+	public void setText(String nombre) {
+		lblNombreMed.setText(nombre);
 	}
 }

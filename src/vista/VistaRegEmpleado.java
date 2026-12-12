@@ -19,15 +19,15 @@ import javax.swing.SwingConstants;
 public class VistaRegEmpleado extends JFrame{
 
 	private static final long serialVersionUID = 1L;
-	private JTextField txtNombresMed;
-	private JTextField txtApellidosMed;
-	private JTextField txtEdadMed;
-	private JTextField txtCelularMed;
-	private JTextField txtPasswordMed;
-	private JTextField txtHorarioMed;
-	private JTextField txtDireccionMed;
-	private JTextField txtIdMed;
-	private JTextArea txtInfoMed;
+	private JTextField txtNombreEmp;
+	private JTextField txtApellidosEmp;
+	private JTextField txtEdadEmp;
+	private JTextField txtCelularEmp;
+	private JTextField txtPasswordEmp;
+	private JTextField txtHorarioEmp;
+	private JTextField txtDireccionEmp;
+	private JTextField txtIdEmp;
+	private JTextArea txtInfoEmp;
 	private JButton btnModificar;
 	private JButton btnGuardarDatos;
 	private JButton btnBuscar;
@@ -55,7 +55,7 @@ public class VistaRegEmpleado extends JFrame{
 		
 		setTitle("Gestión de Empleados");
 		setBounds(100, 100, 740, 520);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		getContentPane().setLayout(null);
 		
 		JSplitPane splitPane = new JSplitPane();
@@ -76,64 +76,64 @@ public class VistaRegEmpleado extends JFrame{
 		lblNombres.setBounds(15, 48, 100, 14);
 		panel.add(lblNombres);
 		
-		txtNombresMed = new JTextField();
-		txtNombresMed.setBounds(15, 64, 300, 20);
-		panel.add(txtNombresMed);
-		txtNombresMed.setColumns(10);
+		txtNombreEmp = new JTextField();
+		txtNombreEmp.setBounds(15, 64, 300, 20);
+		panel.add(txtNombreEmp);
+		txtNombreEmp.setColumns(10);
 		
 		JLabel lblApellidos = new JLabel("Apellido(s):");
 		lblApellidos.setBounds(15, 92, 100, 14);
 		panel.add(lblApellidos);
 		
-		txtApellidosMed = new JTextField();
-		txtApellidosMed.setColumns(10);
-		txtApellidosMed.setBounds(15, 108, 300, 20);
-		panel.add(txtApellidosMed);
+		txtApellidosEmp = new JTextField();
+		txtApellidosEmp.setColumns(10);
+		txtApellidosEmp.setBounds(15, 108, 300, 20);
+		panel.add(txtApellidosEmp);
 		
 		JLabel lblEdad = new JLabel("Edad:");
 		lblEdad.setBounds(15, 136, 46, 14);
 		panel.add(lblEdad);
 		
-		txtEdadMed = new JTextField();
-		txtEdadMed.setBounds(15, 152, 65, 20);
-		panel.add(txtEdadMed);
-		txtEdadMed.setColumns(10);
+		txtEdadEmp = new JTextField();
+		txtEdadEmp.setBounds(15, 152, 65, 20);
+		panel.add(txtEdadEmp);
+		txtEdadEmp.setColumns(10);
 		
 		JLabel lblCelular = new JLabel("Celular:");
 		lblCelular.setBounds(100, 136, 80, 14);
 		panel.add(lblCelular);
 		
-		txtCelularMed = new JTextField();
-		txtCelularMed.setBounds(100, 152, 215, 20);
-		panel.add(txtCelularMed);
-		txtCelularMed.setColumns(10);
+		txtCelularEmp = new JTextField();
+		txtCelularEmp.setBounds(100, 152, 215, 20);
+		panel.add(txtCelularEmp);
+		txtCelularEmp.setColumns(10);
 		
 		JLabel lblPassword = new JLabel("Contraseña:");
 		lblPassword.setBounds(15, 180, 120, 14);
 		panel.add(lblPassword);
 		
-		txtPasswordMed = new JTextField();
-		txtPasswordMed.setBounds(15, 196, 140, 20);
-		panel.add(txtPasswordMed);
-		txtPasswordMed.setColumns(10);
+		txtPasswordEmp = new JTextField();
+		txtPasswordEmp.setBounds(15, 196, 140, 20);
+		panel.add(txtPasswordEmp);
+		txtPasswordEmp.setColumns(10);
 		
 		JLabel lblHorario = new JLabel("Horario:");
 		lblHorario.setBounds(170, 180, 100, 14);
 		panel.add(lblHorario);
 		
-		txtHorarioMed = new JTextField();
-		txtHorarioMed.setBounds(170, 196, 145, 20);
-		panel.add(txtHorarioMed);
-		txtHorarioMed.setColumns(10);
+		txtHorarioEmp = new JTextField();
+		txtHorarioEmp.setBounds(170, 196, 145, 20);
+		panel.add(txtHorarioEmp);
+		txtHorarioEmp.setColumns(10);
 		
 		JLabel lblDireccion = new JLabel("Dirección:");
 		lblDireccion.setBounds(15, 224, 80, 14);
 		panel.add(lblDireccion);
 		
-		txtDireccionMed = new JTextField();
-		txtDireccionMed.setBounds(15, 240, 300, 20);
-		panel.add(txtDireccionMed);
-		txtDireccionMed.setColumns(10);
+		txtDireccionEmp = new JTextField();
+		txtDireccionEmp.setBounds(15, 240, 300, 20);
+		panel.add(txtDireccionEmp);
+		txtDireccionEmp.setColumns(10);
 		
 		btnGuardarDatos = new JButton("Registrar");
 		btnGuardarDatos.setBounds(226, 271, 89, 23);
@@ -147,10 +147,10 @@ public class VistaRegEmpleado extends JFrame{
 		lblBuscarId.setBounds(15, 320, 220, 14);
 		panel.add(lblBuscarId);
 		
-		txtIdMed = new JTextField();
-		txtIdMed.setBounds(15, 340, 175, 20);
-		panel.add(txtIdMed);
-		txtIdMed.setColumns(10);
+		txtIdEmp = new JTextField();
+		txtIdEmp.setBounds(15, 340, 175, 20);
+		panel.add(txtIdEmp);
+		txtIdEmp.setColumns(10);
 		
 		btnBuscar = new JButton("Buscar");
 		btnBuscar.setBounds(205, 339, 110, 23);
@@ -178,51 +178,95 @@ public class VistaRegEmpleado extends JFrame{
 		scrollPane.setBounds(10, 50, 323, 382);
 		panelDerecho.add(scrollPane);
 		
-		txtInfoMed = new JTextArea();
-		txtInfoMed.setWrapStyleWord(true);
-		txtInfoMed.setLineWrap(true);
-		txtInfoMed.setEditable(false);
-		scrollPane.setViewportView(txtInfoMed);
+		txtInfoEmp = new JTextArea();
+		txtInfoEmp.setWrapStyleWord(true);
+		txtInfoEmp.setLineWrap(true);
+		txtInfoEmp.setEditable(false);
+		scrollPane.setViewportView(txtInfoEmp);
 		
 		btnCancelar = new JButton("Regresar");
 		btnCancelar.setBounds(615, 453, 99, 23);
 		getContentPane().add(btnCancelar);
 	}
 	
-	public String getTxtNombresMed() {
-		return txtNombresMed.getText();
+	public String getTxtNombreEmp() {
+		return txtNombreEmp.getText();
 	}
 	
-	public String getTxtapellidosMed() {
-		return txtApellidosMed.getText();
+	public String getTxtApellidosEmp() {
+		return txtApellidosEmp.getText();
 	}
 	
-	public String getTxtEdadMed() {
-		return txtEdadMed.getText();
+	public String getTxtEdadEmp() {
+		return txtEdadEmp.getText();
 	}
 	
-	public String getTxtCelularMed() {
-		return txtCelularMed.getText();
+	public String getTxtCelularEmp() {
+		return txtCelularEmp.getText();
 	}
 	
-	public String getTxtPassWordMed() {
-		return txtPasswordMed.getText();
+	public String getTxtPasswordEmp() {
+		return txtPasswordEmp.getText();
 	}
 	
-	public String getTxtHorarioMed() {
-		return txtHorarioMed.getText();
+	public String getTxtHorarioEmp() {
+		return txtHorarioEmp.getText();
 	}
 	
-	public String getTxtDireccionMed() {
-		return txtDireccionMed.getText();
+	public String getTxtDireccionEmp() {
+		return txtDireccionEmp.getText();
 	}
 	
-	public String getTxtIdMed() {
-		return txtIdMed.getText();
+	public String getTxtIdEmp() {
+		return txtIdEmp.getText();
 	}
 	
-	public void setTxtInfoMed(String info) {
-		txtInfoMed.setText(info);
+	public void setTxtInfoEmp(String info) {
+		txtInfoEmp.setText(info);
+	}
+	
+	public void setTxtNombreEmp(String nombre) {
+	    txtNombreEmp.setText(nombre);
+	}
+
+	public void setTxtApellidosEmp(String apellidos) {
+	    txtApellidosEmp.setText(apellidos);
+	}
+
+	public void setTxtEdadEmp(String edad) {
+	    txtEdadEmp.setText(edad);
+	}
+
+	public void setTxtCelularEmp(String celular) {
+	    txtCelularEmp.setText(celular);
+	}
+
+	public void setTxtPasswordEmp(String password) {
+	    txtPasswordEmp.setText(password);
+	}
+
+	public void setTxtHorarioEmp(String horario) {
+	    txtHorarioEmp.setText(horario);
+	}
+
+	public void setTxtDireccionEmp(String direccion) {
+	    txtDireccionEmp.setText(direccion);
+	}
+
+	public void setTxtIdEmp(String id) {
+	    txtIdEmp.setText(id);
+	}
+	
+	public void limpiarCampos() {
+		txtNombreEmp.setText("");
+		txtApellidosEmp.setText("");
+		txtEdadEmp.setText("");
+		txtCelularEmp.setText("");
+		txtPasswordEmp.setText("");
+		txtHorarioEmp.setText("");
+		txtDireccionEmp.setText("");
+		txtIdEmp.setText("");
+		txtInfoEmp.setText("");
 	}
 	
 	public void addBtnModificarListener(ActionListener listener) {
@@ -233,7 +277,7 @@ public class VistaRegEmpleado extends JFrame{
 		btnGuardarDatos.addActionListener(listener);
 	}
 	
-	public void addBtnbuscarListener(ActionListener listener) {
+	public void addBtnBuscarListener(ActionListener listener) {
 		btnBuscar.addActionListener(listener);
 	}
 	

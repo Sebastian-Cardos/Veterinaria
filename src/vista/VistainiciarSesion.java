@@ -104,4 +104,9 @@ public class VistainiciarSesion extends JFrame{
 	public JButton getBtnCancelar() {
 		return btnCancelar;
 	}
+	
+	public void limpiarCampos() {
+		txtID.setText("");
+		txtPassWord.setText("");
+	}
 }

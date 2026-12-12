@@ -43,7 +43,7 @@ public class VistaEmpleadosEnTurno extends JFrame{
 	private void initialize() {
 	
 		setBounds(100, 100, 303, 376);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		
 		JScrollPane scrollPane = new JScrollPane();
 		getContentPane().add(scrollPane, BorderLayout.CENTER);
@@ -61,5 +61,9 @@ public class VistaEmpleadosEnTurno extends JFrame{
 	
 	public void setTxtTurnos(String turnos) {
 		txtTurnos.setText(turnos);
+	}
+	
+	public void limpiarCampos() {
+		txtTurnos.setText("");
 	}
 }

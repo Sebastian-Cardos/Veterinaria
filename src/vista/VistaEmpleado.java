@@ -20,7 +20,7 @@ public class VistaEmpleado extends JFrame{
 	private JButton btnGenCita;
 	private JButton btnClsSesion;
 	private JButton btnEmpEnTurno;
-	private JComboBox cbDiaLibre;
+	private JComboBox cmbDiaLibre;
 	private JButton btnRegBuscarDueno;
 
 	/**
@@ -52,7 +52,7 @@ public class VistaEmpleado extends JFrame{
 	private void initialize() {
 		
 		setBounds(100, 100, 369, 279);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		getContentPane().setLayout(null);
 		
 		JLabel lblNewLabel = new JLabel("Empleado:" /* + falta poner el getter del nombre del empleado*/);
@@ -74,10 +74,10 @@ public class VistaEmpleado extends JFrame{
 		txtIDEmpleado.setBounds(74, 194, 135, 20);
 		getContentPane().add(txtIDEmpleado);
 		txtIDEmpleado.setColumns(10);
-		cbDiaLibre = new JComboBox();
-		cbDiaLibre.setModel(new DefaultComboBoxModel(new String[] {"Día libre", "En turno", "En servicio"}));
-		cbDiaLibre.setBounds(54, 113, 103, 22);
-		getContentPane().add(cbDiaLibre);
+		cmbDiaLibre = new JComboBox();
+		cmbDiaLibre.setModel(new DefaultComboBoxModel(new String[] {"Día libre", "En turno", "En servicio"}));
+		cmbDiaLibre.setBounds(54, 113, 103, 22);
+		getContentPane().add(cmbDiaLibre);
 		
 		JLabel lblNewLabel_1 = new JLabel("Estado:");
 		lblNewLabel_1.setBounds(10, 117, 46, 14);
@@ -89,17 +89,22 @@ public class VistaEmpleado extends JFrame{
 		getContentPane().add(btnEmpEnTurno);
 		
 		btnRegBuscarDueno = new JButton("Registrar/ Buscar dueño");
-		btnRegBuscarDueno.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
 		btnRegBuscarDueno.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnRegBuscarDueno.setBounds(10, 69, 333, 38);
 		getContentPane().add(btnRegBuscarDueno);
 	}
 	
+	public void limpiarCampos() {
+		txtIDEmpleado.setText("");
+		cmbDiaLibre.setSelectedIndex(0);
+	}
+	
 	public void setTxtIDEmpleado(String id) {
 		txtIDEmpleado.setText(id);
+	}
+	
+	public void setCmbDiaLibre(String estado) {
+		cmbDiaLibre.setSelectedItem(estado);
 	}
 	
 	public void addBtnGenCitaListener (ActionListener listener) {
@@ -118,6 +123,10 @@ public class VistaEmpleado extends JFrame{
 		btnRegBuscarDueno.addActionListener(listener);
 	}
 	
+	public void addCmbDiaLibreListener (ActionListener listener) {
+		cmbDiaLibre.addActionListener(listener);
+	}
+	
 	public JButton getBtnGenCita() {
 		return btnGenCita;
 	}
@@ -132,5 +141,9 @@ public class VistaEmpleado extends JFrame{
 	
 	public JButton getBtnRegBuscarDueno() {
 		return btnRegBuscarDueno;
+	}
+	
+	public String getCmbDiaLibre() {
+		return (String) cmbDiaLibre.getSelectedItem();
 	}
 }

@@ -30,6 +30,7 @@ public class VistaRegCliente extends JFrame {
 	private JButton btnBuscar;
 	private JButton btnModificar;
 	private JButton btnEliminar;
+	private JButton btnVolver;
 
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
@@ -51,7 +52,7 @@ public class VistaRegCliente extends JFrame {
 	private void initialize() {
 		setTitle("Gestión de Clientes");
 		setBounds(100, 100, 720, 470);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		getContentPane().setLayout(null);
 		
 		JSplitPane splitPane = new JSplitPane();
@@ -162,7 +163,7 @@ public class VistaRegCliente extends JFrame {
 		txtInfoCliente.setEditable(false);
 		scrollPane.setViewportView(txtInfoCliente);
 		
-		JButton btnVolver = new JButton("Volver");
+		btnVolver = new JButton("Volver");
 		btnVolver.setBounds(595, 403, 99, 23);
 		getContentPane().add(btnVolver);
 	}
@@ -191,6 +192,30 @@ public class VistaRegCliente extends JFrame {
 		return txtEdad.getText();
 	}
 	
+	public void setTxtNombres(String nombres) {
+	    txtNombres.setText(nombres);
+	}
+
+	public void setTxtApellidos(String apellidos) {
+	    txtApellidos.setText(apellidos);
+	}
+
+	public void setTxtEdad(String edad) {
+	    txtEdad.setText(edad);
+	}
+
+	public void setTxtCelular(String celular) {
+	    txtCelular.setText(celular);
+	}
+
+	public void setTxtDireccion(String direccion) {
+	    txtDireccion.setText(direccion);
+	}
+
+	public void setTxtIdUsuario(String id) {
+	    txtIdUsuario.setText(id);
+	}
+	
 	public void setTxtInfoCliente(String info) {
 		txtInfoCliente.setText(info);
 	}
@@ -211,6 +236,10 @@ public class VistaRegCliente extends JFrame {
 		btnEliminar.addActionListener(listener);
 	}
 	
+	public void addBtnVolverListener(ActionListener listener) {
+		btnVolver.addActionListener(listener);
+	}
+	
 	public JButton getBtnRegistrar() {
 		return btnRegistrar;
 	}
@@ -225,5 +254,19 @@ public class VistaRegCliente extends JFrame {
 	
 	public JButton getBtnEliminar() {
 		return btnEliminar;
+	}
+	
+	public JButton getBtnVolver() {
+		return btnVolver;
+	}
+	
+	public void limpiarCampos() {
+	    txtNombres.setText("");
+	    txtApellidos.setText("");
+	    txtCelular.setText("");
+	    txtEdad.setText("");
+	    txtDireccion.setText("");
+	    txtIdUsuario.setText("");
+	    txtInfoCliente.setText("");
 	}
 }

@@ -16,7 +16,6 @@ public abstract class Usuario {
 		this.nombre = nombre;
 		this.apellidos = apellidos;
 		this.nombreUsuario = nombreUsuario;
-		this.celular = celular;
 		this.direccion = direccion;
 		this.idUsuario = idUsuario;
 		setEdad(edad);
@@ -71,8 +70,8 @@ public abstract class Usuario {
 		return nombreUsuario;
 	}
 	
-public static void setContadorUsuarios(int contadorUsuarios) {
-	Usuario.contadorUsuarios = contadorUsuarios;
-}
+	public static void setContadorUsuarios(int contadorUsuarios) {
+		Usuario.contadorUsuarios = contadorUsuarios;
+	}
 
 }
