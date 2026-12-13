@@ -3,11 +3,12 @@ package modelo;
 public class Empleado extends Usuario{
 	private String estado;
 	private String contrasena;
-	public Empleado(String nombre, String apellidos, String nombreUsuario, int edad, String celular, String direccion,
-			int idUsuario, String contrasena) {
-		super(nombre, apellidos, nombreUsuario, edad, celular, direccion, idUsuario);
-		this.contrasena = contrasena;
+	private String horario;
+	public Empleado(String nombre, String apellidos, String nombreUsuario, int edad, String celular, String direccion, String horario,String contrasena) {
+		super(nombre, apellidos, nombreUsuario, edad, celular, direccion);
+		setContrasena(contrasena);
 		this.estado = "En turno";
+		setHorario(horario);
 	}
 	public String getEstado() {
 		return this.estado;
@@ -31,11 +32,31 @@ public class Empleado extends Usuario{
 	public String getContrasena(){
 		return contrasena;
 	}
+	
+	public void setContrasena(String contrasena) {
+		if(contrasena == null) {
+			throw new IllegalArgumentException("Error. La contraseña no puede estar vacía");
+		}
+	}
 
+	public void setHorario(String horario) {
+		if(horario == null) {
+			throw new IllegalArgumentException("Error. Por favor rellene el campo.");
+		}
+	}
+	
+	public boolean estaEnTurno() { //Va a servir para la vista de empleado. No quitar.
+		return this.estado.equals("En turno") || this.estado.equals("En servicio");
+	}
+	
 	//setter para que el DAO lo pueda convertir en texto
 	public void setEstadoTexto(String estado) {
     if (estado != null && (estado.equals("En turno") || estado.equals("En servicio") || estado.equals("Día libre"))) {
         this.estado = estado;
+        
+    }else {
+    	throw new IllegalArgumentException("Estado no válido.");
+    	
     }
 }
 	
