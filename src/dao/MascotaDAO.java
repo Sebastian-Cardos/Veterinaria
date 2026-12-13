@@ -162,7 +162,7 @@ public class MascotaDAO implements IDAO<Mascota> {
     private String formatearLinea(Mascota m, int idDueno) {
         String base = m.getIdMascota() + "|" + idDueno + "|" + limpiar(m.getNombre()) + "|" + limpiar(m.getRaza())
                 + "|" + m.getEdad() + "|" + m.getPeso() + "|" + m.getTemperatura() + "|"
-                + limpiar(m.getObservaciones()) + "|" + m.getEsterilizado() + "|" + limpiar(m.getSexo());
+                + limpiar(m.getObservaciones()) + "|" + m.isEsterilizado() + "|" + limpiar(m.getSexo());
 
         if (m instanceof Perro) {
             Perro p = (Perro) m;

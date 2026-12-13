@@ -82,5 +82,8 @@ public abstract class Usuario {
 		this.activo = activo;
 	}
 	
+	public void setIdUsuario(int id) {
+		this.idUsuario = id;
+	}
 	
 }

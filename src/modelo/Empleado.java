@@ -33,6 +33,10 @@ public class Empleado extends Usuario{
 		return contrasena;
 	}
 	
+	public String getHorario() {
+		return this.horario;
+	}
+	
 	public void setContrasena(String contrasena) {
 		if(contrasena == null) {
 			throw new IllegalArgumentException("Error. La contraseña no puede estar vacía");
@@ -57,9 +61,7 @@ public class Empleado extends Usuario{
     }else {
     	throw new IllegalArgumentException("Estado no válido.");
     	
-    }
-}
-	
-	
+    	}
+	}
 
 }

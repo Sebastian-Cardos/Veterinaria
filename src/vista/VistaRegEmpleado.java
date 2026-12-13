@@ -33,7 +33,6 @@ public class VistaRegEmpleado extends JFrame{
 	private JButton btnBuscar;
 	private JButton btnEliminar;
 	private JButton btnCancelar;
-
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
