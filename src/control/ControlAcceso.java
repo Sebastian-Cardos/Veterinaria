@@ -126,9 +126,9 @@ public class ControlAcceso implements ActionListener{
 
 			        DAOUsuario dao = new DAOUsuario();
 			        Usuario encontrado = dao.buscarPorId(idUsuario);
-
+			        
+			        //El sistema debe devolver los elementos del usuario si lo que encuentra está
 			        if (encontrado instanceof Medico && encontrado.getActivo()) {
-			            // Downcasting: convertimos la referencia general Usuario a Medico
 			            Medico medico = (Medico) encontrado;
 
 			            this.registroMedico.setTxtNombreMed(medico.getNombre());
