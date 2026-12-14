@@ -10,6 +10,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
 import javax.swing.JSplitPane;
@@ -27,6 +28,8 @@ public class VistaRegMedico extends JFrame {
 	private JTextField txtCelularMed;
 	private JTextField txtDireccionMed;
 	private JTextField txtEspecialidadMed;
+	private JPasswordField txtContrasenaMed;
+	private JTextField txtHorarioMed;
 	private JCheckBox chkCirujanoMed;
 	private JTextField txtIdMed;
 	private JTextArea txtInfoMed;
@@ -55,12 +58,12 @@ public class VistaRegMedico extends JFrame {
 
 	private void initialize() {
 		setTitle("Gestión de Médicos");
-		setBounds(100, 100, 740, 560);
+		setBounds(100, 100, 740, 580);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		getContentPane().setLayout(null);
 
 		JSplitPane splitPane = new JSplitPane();
-		splitPane.setBounds(0, 0, 724, 485);
+		splitPane.setBounds(0, 0, 724, 505);
 		splitPane.setResizeWeight(0.52);
 		getContentPane().add(splitPane, BorderLayout.CENTER);
 
@@ -136,37 +139,54 @@ public class VistaRegMedico extends JFrame {
 		panel.add(txtDireccionMed);
 		txtDireccionMed.setColumns(10);
 
+		JLabel lblContrasena = new JLabel("Contraseña:");
+		lblContrasena.setBounds(15, 268, 130, 14);
+		panel.add(lblContrasena);
+
+		txtContrasenaMed = new JPasswordField();
+		txtContrasenaMed.setBounds(15, 284, 140, 20);
+		panel.add(txtContrasenaMed);
+
+		JLabel lblHorario = new JLabel("Horario:");
+		lblHorario.setBounds(170, 268, 100, 14);
+		panel.add(lblHorario);
+
+		txtHorarioMed = new JTextField();
+		txtHorarioMed.setBounds(170, 284, 145, 20);
+		panel.add(txtHorarioMed);
+		txtHorarioMed.setColumns(10);
+
 		chkCirujanoMed = new JCheckBox("Es cirujano");
-		chkCirujanoMed.setBounds(15, 271, 130, 23);
+		chkCirujanoMed.setBounds(15, 315, 130, 23);
 		panel.add(chkCirujanoMed);
 
 		btnGuardarDatos = new JButton("Registrar");
-		btnGuardarDatos.setBounds(226, 271, 89, 23);
+		btnGuardarDatos.setBounds(226, 315, 89, 23);
 		panel.add(btnGuardarDatos);
 
 		JSeparator separator = new JSeparator();
-		separator.setBounds(15, 310, 330, 10);
+		separator.setBounds(15, 350, 330, 10);
 		panel.add(separator);
 
 		JLabel lblBuscarId = new JLabel("Buscar médico por ID (idUsuario):");
-		lblBuscarId.setBounds(15, 325, 220, 14);
+		lblBuscarId.setBounds(15, 365, 220, 14);
 		panel.add(lblBuscarId);
 
 		txtIdMed = new JTextField();
-		txtIdMed.setBounds(15, 345, 175, 20);
+		txtIdMed.setBounds(15, 385, 175, 20);
 		panel.add(txtIdMed);
 		txtIdMed.setColumns(10);
 
 		btnBuscar = new JButton("Buscar");
-		btnBuscar.setBounds(205, 344, 110, 23);
+		btnBuscar.setBounds(205, 384, 110, 23);
 		panel.add(btnBuscar);
 
 		btnModificar = new JButton("Modificar");
-		btnModificar.setBounds(15, 385, 140, 23);
+		btnModificar.setBounds(15, 425, 140, 23);
 		panel.add(btnModificar);
 
 		btnEliminar = new JButton("Eliminar");
-		btnEliminar.setBounds(175, 385, 140, 23);
+		btnEliminar.setBounds(175, 425, 140, 23);
 		panel.add(btnEliminar);
 
 		JPanel panelDerecho = new JPanel();
@@ -180,7 +200,7 @@ public class VistaRegMedico extends JFrame {
 		panelDerecho.add(lblResumen);
 
 		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(10, 50, 323, 422);
+		scrollPane.setBounds(10, 50, 323, 442);
 		panelDerecho.add(scrollPane);
 
 		txtInfoMed = new JTextArea();
@@ -190,7 +210,7 @@ public class VistaRegMedico extends JFrame {
 		scrollPane.setViewportView(txtInfoMed);
 
 		btnCancelar = new JButton("Regresar");
-		btnCancelar.setBounds(615, 493, 99, 23);
+		btnCancelar.setBounds(615, 513, 99, 23);
 		getContentPane().add(btnCancelar);
 	}
 
@@ -222,6 +242,14 @@ public class VistaRegMedico extends JFrame {
 		return txtEspecialidadMed.getText();
 	}
 
+	public String getTxtContrasenaMed() {
+		return new String(txtContrasenaMed.getPassword());
+	}
+
+	public String getTxtHorarioMed() {
+		return txtHorarioMed.getText();
+	}
+
 	public boolean isChkCirujanoMed() {
 		return chkCirujanoMed.isSelected();
 	}
@@ -233,7 +261,6 @@ public class VistaRegMedico extends JFrame {
 	public String getTxtInfoMed() {
 		return txtInfoMed.getText();
 	}
-
 
 	public void setTxtNombreMed(String nombre) {
 		txtNombreMed.setText(nombre);
@@ -263,6 +290,14 @@ public class VistaRegMedico extends JFrame {
 		txtEspecialidadMed.setText(especialidad);
 	}
 
+	public void setTxtContrasenaMed(String contrasena) {
+		txtContrasenaMed.setText(contrasena);
+	}
+
+	public void setTxtHorarioMed(String horario) {
+		txtHorarioMed.setText(horario);
+	}
+
 	public void setChkCirujanoMed(boolean cirujano) {
 		chkCirujanoMed.setSelected(cirujano);
 	}
@@ -283,11 +318,12 @@ public class VistaRegMedico extends JFrame {
 		txtCelularMed.setText("");
 		txtDireccionMed.setText("");
 		txtEspecialidadMed.setText("");
+		txtContrasenaMed.setText("");
+		txtHorarioMed.setText("");
 		chkCirujanoMed.setSelected(false);
 		txtIdMed.setText("");
 		txtInfoMed.setText("");
 	}
-
 
 	public void addBtnModificarListener(ActionListener listener) {
 		btnModificar.addActionListener(listener);
@@ -308,7 +344,6 @@ public class VistaRegMedico extends JFrame {
 	public void addBtnCancelarListener(ActionListener listener) {
 		btnCancelar.addActionListener(listener);
 	}
-
 
 	public JButton getBtnModificar() {
 		return btnModificar;

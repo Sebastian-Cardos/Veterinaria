@@ -64,7 +64,7 @@ public class DAOUsuario implements IDAO<Usuario> {
     @Override
     public ArrayList<Usuario> listarTodos() {
         ArrayList<Usuario> lista = new ArrayList<>();
-        int maxId = 0;
+        int maxId = -1;
 
         try (BufferedReader br = new BufferedReader(new FileReader(RutaDeArchivo))) {
             String linea;
@@ -78,7 +78,7 @@ public class DAOUsuario implements IDAO<Usuario> {
                     }
                 }
             }
-            Usuario.setContadorUsuarios(maxId);
+            Usuario.setContadorUsuarios(maxId + 1);
         } catch (IOException e) {
             System.err.println("Error al leer usuarios: " + e.getMessage());
         }
