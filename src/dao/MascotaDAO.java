@@ -22,8 +22,18 @@ public class MascotaDAO implements IDAO<Mascota> {
 
     // Sobrecarga recomendada para vincular la mascota con el ID de su dueño
     public boolean guardarConDueno(Mascota mascota, int idDueno) {
+        mascota.setIdDueno(idDueno);
+        return guardar(mascota);
+    }
+
+    @Override
+    //Cualquier objeto de la clase mascota tiene su getter del idDueno, así que no hay que hacer otro ajuste. El dueño en caso de no tenga será uno que tengamos por deffault
+    public boolean guardar(Mascota mascota) {
+        if (buscarPorId(mascota.getIdMascota()) != null) {
+            return false;
+        }
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(RutaDeArchivo, true))) {
-            bw.write(formatearLinea(mascota, idDueno));
+            bw.write(formatearLinea(mascota));
             bw.newLine();
             return true;
         } catch (IOException e) {
@@ -31,12 +41,7 @@ public class MascotaDAO implements IDAO<Mascota> {
             return false;
         }
     }
-
-    @Override
-    public boolean guardar(Mascota mascota) {
-        return guardarConDueno(mascota, -1); // -1 si aún no se asocia dueño
-    }
-
+    
     @Override
     public Mascota buscarPorId(int idMascota) {
         for (Mascota m : listarTodos()) {
@@ -98,10 +103,8 @@ public class MascotaDAO implements IDAO<Mascota> {
                 if (linea.trim().isEmpty()) continue;
                 String[] p = linea.split("\\|");
                 int idActual = Integer.parseInt(p[1]);
-                int idDuenoOriginal = Integer.parseInt(p[2]);
-
                 if (idActual == mascotaActualizada.getIdMascota()) {
-                    lineas.add(formatearLinea(mascotaActualizada, idDuenoOriginal));
+                    lineas.add(formatearLinea(mascotaActualizada));
                     encontrado = true;
                 } else {
                     lineas.add(linea);
@@ -159,10 +162,11 @@ public class MascotaDAO implements IDAO<Mascota> {
         return texto == null ? "" : texto.replace("|", "/").replace("\n", " ");
     }
 
-    private String formatearLinea(Mascota m, int idDueno) {
-        String base = m.getIdMascota() + "|" + idDueno + "|" + limpiar(m.getNombre()) + "|" + limpiar(m.getRaza())
+    private String formatearLinea(Mascota m) {
+        String base = m.getIdMascota() + "|" + m.getIdDueno() + "|" + limpiar(m.getNombre()) + "|" + limpiar(m.getRaza())
                 + "|" + m.getEdad() + "|" + m.getPeso() + "|" + m.getTemperatura() + "|"
-                + limpiar(m.getObservaciones()) + "|" + m.isEsterilizado() + "|" + limpiar(m.getSexo());
+                + limpiar(m.getObservaciones()) + "|" + m.isEsterilizado() + "|" + limpiar(m.getSexo())
+                + "|" + m.isActivo();
 
         if (m instanceof Perro) {
             Perro p = (Perro) m;
@@ -170,20 +174,21 @@ public class MascotaDAO implements IDAO<Mascota> {
         } else if (m instanceof Gato) {
             Gato g = (Gato) m;
             return "GATO|" + base + "|" + g.getIsCallejero() + "|" + g.getVacunaTripleFelina() + "|"
-                    + g.getvacunaTripleFelinaActual() + "|" + g.getTestLeucemiaFelina();
+                    + g.getVacunaTripleFelinaActual() + "|" + g.getTestLeucemiaFelina();
         } else if (m instanceof Ave) {
             Ave a = (Ave) m;
-            return "AVE|" + base + "|" + a.getEnvergaduraCM() + "|" + limpiar(a.getEstadoPlumaje());
+            return "AVE|" + base + "|" + a.getEnvergaduraCm() + "|" + limpiar(a.getEstadoPlumaje());
         }
         return "";
     }
-
     //este fue un problema, checar luego las funciones de ave
+    //Corregido. El paquete modelo no tenía el setter completo.
     private Mascota parsearLinea(String linea) {
         String[] p = linea.split("\\|");
         String especie = p[0];
         int idMascota = Integer.parseInt(p[1]);
         // p[2] es idDueno
+        int idDueno = Integer.parseInt(p[2]);
         String nombre = p[3];
         String raza = p[4];
         int edad = Integer.parseInt(p[5]);
@@ -192,27 +197,30 @@ public class MascotaDAO implements IDAO<Mascota> {
         String observaciones = p[8];
         boolean esterilizado = Boolean.parseBoolean(p[9]);
         String sexo = p[10];
+        boolean activo = Boolean.parseBoolean(p[11]); //Borrado lógico, determinamos con este si existe o no dentro del sistema.
 
         Mascota m = null;
         switch (especie) {
             case "PERRO":
-                m = new Perro(nombre, raza, edad, peso, temperatura, observaciones, esterilizado, sexo,
-                        p[11], Boolean.parseBoolean(p[12]));
+                m = new Perro(nombre, raza, edad, peso, temperatura, idDueno, observaciones, esterilizado, sexo,
+                        p[12], Boolean.parseBoolean(p[13]));
                 break;
             case "GATO":
-                m = new Gato(nombre, raza, edad, peso, temperatura, observaciones, esterilizado, sexo,
-                        Boolean.parseBoolean(p[11]), Boolean.parseBoolean(p[12]),
-                        Integer.parseInt(p[13]), Boolean.parseBoolean(p[14]));
+                m = new Gato(nombre, raza, edad, peso, temperatura, idDueno, observaciones, esterilizado, sexo,
+                        Boolean.parseBoolean(p[12]), Boolean.parseBoolean(p[13]),
+                        Integer.parseInt(p[14]), Boolean.parseBoolean(p[15]));
                 break;
             case "AVE":
-                Ave a = new Ave(nombre, raza, edad, peso, temperatura, observaciones, esterilizado, sexo);
-                a.setEnvergaduraCM(Integer.parseInt(p[11]));
-                a.setEstadoPlumaje(Integer.parseInt(p[12]));
-    break;
+                Ave a = new Ave(nombre, raza, edad, peso, temperatura, idDueno, observaciones, esterilizado, sexo,
+                        Double.parseDouble(p[12]), 0);
+                a.setEstadoPlumajeTexto(p[13]);
+                m = a;
+                break;
         }
         if (m != null) {
             m.setIdMascota(idMascota); // Restaura el ID original guardado en el archivo
+            m.setActivo(activo); //Apartado del borrado lógico
         }
         return m;
-    }
+    	}
 }

@@ -4,9 +4,8 @@ import java.io.*;
 import java.util.ArrayList;
 import modelo.Cita;
 
-
 public class CitaDAO implements IDAO<Cita> {
-    private final String RutaDeArchivo = "citas.txt"; //agregar ruta real
+    private final String RutaDeArchivo = "citas.txt"; //agregar ruta real.
 
     public CitaDAO() {
         asegurarArchivo();
@@ -23,6 +22,9 @@ public class CitaDAO implements IDAO<Cita> {
 
     @Override
     public boolean guardar(Cita cita) {
+        if (buscarPorId(cita.getFolio()) != null) {
+            return false;
+        }
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(RutaDeArchivo, true))) {
             bw.write(formatearLinea(cita));
             bw.newLine();
@@ -41,10 +43,30 @@ public class CitaDAO implements IDAO<Cita> {
         return null;
     }
 
+    public ArrayList<Cita> listarPorPaciente(int pacienteId) {
+        ArrayList<Cita> resultado = new ArrayList<>();
+        for (Cita c : listarTodos()) {
+            if (c.getPacienteId() == pacienteId) {
+                resultado.add(c);
+            }
+        }
+        return resultado;
+    }
+
+    public ArrayList<Cita> listarPorMedico(int medicoId) {
+        ArrayList<Cita> resultado = new ArrayList<>();
+        for (Cita c : listarTodos()) {
+            if (c.getMedicoId() == medicoId) {
+                resultado.add(c);
+            }
+        }
+        return resultado;
+    }
+
     @Override
     public ArrayList<Cita> listarTodos() {
         ArrayList<Cita> lista = new ArrayList<>();
-        int maxFolio = 0;
+        int maxFolio = -1;
 
         try (BufferedReader br = new BufferedReader(new FileReader(RutaDeArchivo))) {
             String linea;
@@ -56,7 +78,7 @@ public class CitaDAO implements IDAO<Cita> {
                     if (c.getFolio() > maxFolio) maxFolio = c.getFolio();
                 }
             }
-            Cita.setContadorFolio(maxFolio);
+            Cita.setContadorFolio(maxFolio + 1);
         } catch (IOException e) {
             System.err.println("Error al leer citas: " + e.getMessage());
         }
@@ -93,13 +115,19 @@ public class CitaDAO implements IDAO<Cita> {
             }
             return true;
         } catch (IOException e) {
+            System.err.println("Error al sobrescribir citas: " + e.getMessage());
             return false;
         }
     }
 
+    private String limpiar(String texto) {
+        return texto == null ? "" : texto.replace("|", "/").replace("\n", " ");
+    }
+
     private String formatearLinea(Cita c) {
         return c.getFolio() + "|" + c.getDia() + "|" + c.getMes() + "|" + c.getAnio() + "|"
-                + c.getFechaHora().replace("|", "/") + "|" + c.getPacienteId() + "|" + c.getTarifa();
+                + limpiar(c.getHora()) + "|" + c.getPacienteId() + "|" + c.getMedicoId() + "|"
+                + limpiar(c.getMotivo()) + "|" + c.getTarifa() + "|" + c.isPagada();
     }
 
     private Cita parsearLinea(String linea) {
@@ -108,10 +136,16 @@ public class CitaDAO implements IDAO<Cita> {
         int dia = Integer.parseInt(p[1]);
         int mes = Integer.parseInt(p[2]);
         int anio = Integer.parseInt(p[3]);
-        String fechaHora = p[4];
+        String hora = p[4];
         int pacienteId = Integer.parseInt(p[5]);
-        double tarifa = Double.parseDouble(p[6]);
+        int medicoId = Integer.parseInt(p[6]);
+        String motivo = p[7];
+        double tarifa = Double.parseDouble(p[8]);
+        boolean pagada = Boolean.parseBoolean(p[9]);
 
-        return new Cita(dia, mes, anio, fechaHora, pacienteId, folio, tarifa);
+        Cita c = new Cita(dia, mes, anio, hora, pacienteId, medicoId, motivo, tarifa);
+        c.setFolio(folio);
+        c.setPagada(pagada);
+        return c;
     }
 }

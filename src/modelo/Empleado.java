@@ -4,7 +4,7 @@ public class Empleado extends Usuario{
 	private String estado;
 	private String contrasena;
 	private String horario;
-	public Empleado(String nombre, String apellidos, String nombreUsuario, int edad, String celular, String direccion, String horario,String contrasena) {
+	public Empleado(String nombre, String apellidos, String nombreUsuario, int edad, String celular, String direccion, String contrasena, String horario) {
 		super(nombre, apellidos, nombreUsuario, edad, celular, direccion);
 		setContrasena(contrasena);
 		this.estado = "En turno";
@@ -41,12 +41,14 @@ public class Empleado extends Usuario{
 		if(contrasena == null) {
 			throw new IllegalArgumentException("Error. La contraseña no puede estar vacía");
 		}
+		this.contrasena = contrasena;
 	}
 
 	public void setHorario(String horario) {
 		if(horario == null) {
 			throw new IllegalArgumentException("Error. Por favor rellene el campo.");
 		}
+		this.horario = horario;
 	}
 	
 	public boolean estaEnTurno() { //Va a servir para la vista de empleado. No quitar.
