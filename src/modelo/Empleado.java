@@ -13,22 +13,9 @@ public class Empleado extends Usuario{
 	public String getEstado() {
 		return this.estado;
 	}
-	public void setEstado(int estado) {
-		switch(estado) {
-		case 0:
-			this.estado = "En turno";
-			break;
-		case 1:
-			this.estado = "En servicio";
-			break;
-		case 2:
-			this.estado = "Día libre";
-			break;
-		default:
-			throw new IllegalArgumentException("Dato no válido. Intente de nuevo");
-		}
+	public void setEstado(String estado) {
+	    this.estado = estado;
 	}
-	
 	public String getContrasena(){
 		return contrasena;
 	}

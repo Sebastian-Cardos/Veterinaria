@@ -86,4 +86,16 @@ public abstract class Usuario {
 		this.idUsuario = id;
 	}
 	
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
+
+	public void setNombre(String nombre) {
+		// TODO Auto-generated method stub
+		this.nombre = nombre;
+	}
+	
+	public void setApellido(String apellido) {
+		this.apellidos = apellido;
+	}
 }
