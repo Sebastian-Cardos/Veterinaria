@@ -10,7 +10,7 @@ import java.awt.event.ActionListener;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 
-public class VistainiciarSesion extends JFrame{
+public class VistaIniciarSesion extends JFrame{
 
 	private static final long serialVersionUID = 1L;
 	private JTextField txtID;
@@ -25,7 +25,7 @@ public class VistainiciarSesion extends JFrame{
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					VistainiciarSesion window = new VistainiciarSesion();
+					VistaIniciarSesion window = new VistaIniciarSesion();
 					window.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -37,7 +37,7 @@ public class VistainiciarSesion extends JFrame{
 	/**
 	 * Create the application.
 	 */
-	public VistainiciarSesion() {
+	public VistaIniciarSesion() {
 		initialize();
 	}
 
